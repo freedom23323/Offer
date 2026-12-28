@@ -1298,17 +1298,18 @@
     state.lockClockTimer = setInterval(updateLockClock, 1000);
     $("lockScreen").classList.remove("hidden");
 
+    const fallbackBrand = T.getBrandById(getAllBrands(), state.emails.find((e) => e.isHero)?.brandId || "mahafish");
     const emailToDrop = pendingEmail || T.createHeroEmail(
-      T.getBrandById(getAllBrands(), state.emails.find((e) => e.isHero)?.brandId || "starmap"),
+      fallbackBrand,
       {
         name: state.user.name,
         email: state.user.email,
-        role: "资深产品经理（SSP）",
-        dept: "核心增长与 AI 产品部",
-        city: "上海",
-        rank: "P7 / 正式员工",
-        startDate: "2027 年 3 月 1 日",
-        comp: T.BUILTIN_BRANDS[0].tiers.ssp,
+        role: fallbackBrand.role,
+        dept: fallbackBrand.dept,
+        city: fallbackBrand.city,
+        rank: fallbackBrand.rank,
+        startDate: T.TRACK_META[fallbackBrand.track].defaultStart,
+        comp: fallbackBrand.tiers.ssp,
         includeHistory: true,
         hideCompInBody: true,
       }
@@ -1393,8 +1394,8 @@
       renderAll();
     }
 
-    // 3 seconds later, the magic happens!
-    const defaultBrand = T.getBrandById(getAllBrands(), "starmap");
+    // 3 seconds later, the magic happens! (Default: 马哈鱼游戏 / MahaFish Interactive)
+    const defaultBrand = T.getBrandById(getAllBrands(), "mahafish");
     const hero = T.createHeroEmail(defaultBrand, {
       name: state.user.name,
       email: state.user.email,
