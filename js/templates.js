@@ -112,6 +112,141 @@
       builtin: true,
     },
     {
+      id: "openmind",
+      track: "offer",
+      name: "OpenMind AI",
+      en: "OpenMind AI Research Inc.",
+      short: "OM",
+      color: "#0d0d0d",
+      domain: "openmind-ai.example",
+      senderDisplay: "OpenMind Recruiting",
+      senderUser: "offers",
+      ccList: "research-talent@openmind-ai.example",
+      city: "San Francisco, CA",
+      dept: "Reasoning & Safety Systems",
+      role: "Member of Technical Staff",
+      rank: "MTS / Full-Time",
+      style: "foreign",
+      lang: "en",
+      address: "3180 Frontier Street, San Francisco, CA 94110",
+      legal: "Building AGI safely and ensuring its benefits are broadly distributed to humanity. Strictly confidential offer terms.",
+      tiers: {
+        solid: { monthly: 250000, months: 12, bonus: "Target Bonus Included", equity: "USD 400,000 PPUs / yr (4-yr vest)", signon: "USD 50,000" },
+        ideal: { monthly: 340000, months: 12, bonus: "Periodic Tender Offers", equity: "USD 800,000 PPUs / yr (4-yr vest)", signon: "USD 100,000" },
+        ssp:   { monthly: 450000, months: 12, bonus: "Annual Liquidity Event", equity: "USD 1,500,000 PPUs / yr (4-yr vest)", signon: "USD 200,000" },
+      },
+      perks: "Profit Participation Units (PPUs) with regular tender offers, full medical/dental/vision, daily catered meals, unlimited compute credits",
+      builtin: true,
+    },
+    {
+      id: "deepquest",
+      track: "offer",
+      name: "深探求索 DeepQuest",
+      en: "DeepQuest Artificial Intelligence",
+      short: "DQ",
+      color: "#3b5bff",
+      domain: "deepquest-ai.example",
+      senderDisplay: "深探求索招聘团队",
+      senderUser: "hr",
+      ccList: "agi-lab@deepquest-ai.example",
+      city: "杭州 / 北京",
+      dept: "AGI 前沿深度学习实验室",
+      role: "深度学习研究员 - AGI",
+      rank: "Research Scientist / 核心序列",
+      style: "internet",
+      lang: "zh",
+      address: "杭州市拱墅区创新研发中心 / 北京市海淀区",
+      legal: "用最长期的眼光回答最大的问题。本邮件及附件包含薪酬保密信息，请勿向任何第三方披露。",
+      tiers: {
+        solid: { monthly: 38000, months: 14, bonus: "60,000", equity: "科研项目激励", signon: "—" },
+        ideal: { monthly: 55000, months: 14, bonus: "150,000", equity: "核心模型突破奖", signon: "100,000" },
+        ssp:   { monthly: 80000, months: 16, bonus: "300,000", equity: "AGI 专项研究激励", signon: "200,000" },
+      },
+      perks: "14~16 薪行业顶配总包、扁平极客科研氛围、足额五险一金、餐补与住房支持、定期体检、带薪年假",
+      builtin: true,
+    },
+    {
+      id: "netwing",
+      track: "offer",
+      name: "网翼游戏（热爱者互娱）",
+      en: "NetWing Interactive Games",
+      short: "翼",
+      color: "#c8161d",
+      domain: "netwing-games.example",
+      senderDisplay: "网翼游戏校园招聘组",
+      senderUser: "game-hr",
+      ccList: "studio-hrbp@netwing-games.example",
+      city: "杭州 / 广州",
+      dept: "雷炎工作室群 · 核心研发部",
+      role: "游戏引擎 / 研发工程师",
+      rank: "正式员工 / 核心项目组",
+      style: "internet",
+      lang: "zh",
+      address: "杭州市滨江区网翼园区二期",
+      legal: "纯粹热爱，火力全开！本录用通知仅限收件人本人查阅，薪酬及项目激励信息须严格保密。",
+      tiers: {
+        solid: { monthly: 24000, months: 15, bonus: "40,000", equity: "项目绩效分红", signon: "—" },
+        ideal: { monthly: 32000, months: 16, bonus: "80,000", equity: "爆款项目年终池", signon: "30,000" },
+        ssp:   { monthly: 42000, months: 16, bonus: "180,000", equity: "重点 IP 专项奖金", signon: "80,000" },
+      },
+      perks: "早中晚免费三餐及夜宵、泳池与专业健身房、减压按摩室、过渡宿舍与房补、补充商业险及年度高端体检",
+      builtin: true,
+    },
+    {
+      id: "tengyue",
+      track: "offer",
+      name: "腾跃科技 TengYue",
+      en: "TengYue Technology",
+      short: "腾",
+      color: "#0052d9",
+      domain: "tengyue-tech.example",
+      senderDisplay: "腾跃科技人才招聘中心",
+      senderUser: "campus",
+      ccList: "bg-hrbp@tengyue-tech.example",
+      city: "深圳（南山）",
+      dept: "平台与云技术事业群",
+      role: "后台开发工程师",
+      rank: "9 级 / 正式员工",
+      style: "internet",
+      lang: "zh",
+      address: "深圳市南山区腾跃滨海大厦",
+      legal: "用户为本，科技向善。正式入职以背景调查与体检合格为前提，请妥善保管本邮件及附件。",
+      tiers: {
+        solid: { monthly: 25000, months: 15, bonus: "30,000", equity: "50,000 元股票/年", signon: "—" },
+        ideal: { monthly: 33000, months: 16, bonus: "60,000", equity: "120,000 元股票/年", signon: "30,000" },
+        ssp:   { monthly: 44000, months: 16, bonus: "120,000", equity: "260,000 元股票/年", signon: "80,000" },
+      },
+      perks: "安居免息借款计划、六险二金（公积金 12%）、免费早晚餐及班车、春节开门利是、年度高端体检",
+      builtin: true,
+    },
+    {
+      id: "beatleap",
+      track: "offer",
+      name: "节拍跳动 BeatLeap",
+      en: "BeatLeap Global",
+      short: "节",
+      color: "#3370ff",
+      domain: "beatleap.example",
+      senderDisplay: "BeatLeap 招聘中心",
+      senderUser: "offer",
+      ccList: "product-hr@beatleap.example",
+      city: "北京（海淀）",
+      dept: "核心内容与智能推荐部",
+      role: "产品经理 / 推荐算法工程师",
+      rank: "2-1 / 正式员工",
+      style: "internet",
+      lang: "zh",
+      address: "北京市海淀区北三环节拍广场",
+      legal: "Always Day 1 —— 和优秀的人，做有挑战的事。薪酬与期权细节请严格保密。",
+      tiers: {
+        solid: { monthly: 27000, months: 15, bonus: "35,000", equity: "60,000 元 RSU/年", signon: "—" },
+        ideal: { monthly: 36000, months: 15, bonus: "70,000", equity: "150,000 元 RSU/年", signon: "50,000" },
+        ssp:   { monthly: 46000, months: 16, bonus: "130,000", equity: "320,000 元 RSU/年", signon: "100,000" },
+      },
+      perks: "就近租房补贴、免费三餐及不限量下午茶、六险二金、健身房、带薪年假与补充商业医疗险",
+      builtin: true,
+    },
+    {
       id: "cloudharbor",
       track: "offer",
       name: "云栖数科",
@@ -302,6 +437,60 @@
     },
 
     /* Track 2: Postgraduate Admission (考研拟录取) */
+    {
+      id: "yanyuan",
+      track: "postgrad",
+      name: "燕园大学",
+      en: "YanYuan University (PKU Style)",
+      short: "燕",
+      color: "#8b0012",
+      domain: "grs.yanyuan.edu.example",
+      senderDisplay: "燕园大学研究生招生办公室",
+      senderUser: "yzb",
+      ccList: "admissions@yanyuan.edu.example",
+      city: "北京（燕园校区）",
+      dept: "信息科学技术学院",
+      role: "人工智能与计算机科学（硕士）",
+      rank: "全日制 · 非定向就业",
+      style: "redhead",
+      lang: "zh",
+      address: "北京市海淀区燕园路 5 号",
+      legal: "未名湖畔，博雅塔下。拟录取名单经省级主管部门及教育部录检审核通过后正式生效。",
+      tiers: {
+        solid: { score: "388", retest: "86.5", rank: "专业第 12 名", scholarship: "二等学业奖学金（10,000 元/年）" },
+        ideal: { score: "412", retest: "92.8", rank: "专业第 3 名", scholarship: "一等学业奖学金（16,000 元/年）" },
+        ssp:   { score: "436", retest: "96.4", rank: "专业第 1 名", scholarship: "未名新生卓越奖学金（30,000 元/年）" },
+      },
+      perks: "思想自由、兼容并包 · 国家助学金、科研津贴、校内住宿及丰富学术交流基金",
+      builtin: true,
+    },
+    {
+      id: "shuimu",
+      track: "postgrad",
+      name: "水木大学",
+      en: "ShuiMu University (Tsinghua Style)",
+      short: "水",
+      color: "#660874",
+      domain: "yz.shuimu.edu.example",
+      senderDisplay: "水木大学研究生招生办公室",
+      senderUser: "yzb",
+      ccList: "cs-grad@shuimu.edu.example",
+      city: "北京（水木园校区）",
+      dept: "计算机科学与技术系",
+      role: "计算机科学与技术（工学硕士）",
+      rank: "全日制 · 非定向就业",
+      style: "redhead",
+      lang: "zh",
+      address: "北京市海淀区水木园 1 号",
+      legal: "自强不息，厚德载物。拟录取名单经教育部录检审核通过后正式生效。",
+      tiers: {
+        solid: { score: "392", retest: "88.0", rank: "复试排名前 15%", scholarship: "二等综合优秀奖学金" },
+        ideal: { score: "418", retest: "93.5", rank: "专业第 2 名", scholarship: "一等学业奖学金 + 实验室专项津贴" },
+        ssp:   { score: "440", retest: "97.2", rank: "专业第 1 名", scholarship: "未来学者新生特等奖学金" },
+      },
+      perks: "水木清华众秀钟 · 国家助学金、顶尖实验室科研平台、海外交换资助及紫荆公寓住宿保障",
+      builtin: true,
+    },
     {
       id: "ecri",
       track: "postgrad",
@@ -886,10 +1075,11 @@
 
   function buildLetterShell(brand, docRef, isRedhead, innerHtml) {
     if (isRedhead) {
+      const hc = brand.color || "#b91c1c";
       return `
         <div class="email-letter-card">
-          <div class="letter-redhead-top">
-            <div class="letter-redhead-org">${brand.name}</div>
+          <div class="letter-redhead-top" style="border-bottom-color:${hc};">
+            <div class="letter-redhead-org" style="color:${hc};">${brand.name}</div>
             <div class="letter-redhead-docno">文件编号：${docRef}</div>
           </div>
           <div class="letter-content">${innerHtml}</div>
@@ -926,10 +1116,11 @@
     const watermarkText = `${name} · 模拟体验 · 非真实凭证`;
     const wmSpans = Array.from({ length: 15 }, () => `<span>${watermarkText}</span>`).join("");
 
+    const hc = b.color || "#b91c1c";
     const headerHtml = isRed
       ? `
-        <div class="a4-redhead">
-          <div class="a4-redhead-title">${b.name}</div>
+        <div class="a4-redhead" style="border-bottom-color:${hc};">
+          <div class="a4-redhead-title" style="color:${hc};">${b.name}</div>
           <div class="a4-redhead-sub">${email.docRef}　|　内部正式通知件</div>
         </div>
       `

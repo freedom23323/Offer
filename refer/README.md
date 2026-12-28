@@ -15,6 +15,7 @@
 | [overseas-bigtech-style.md](overseas-bigtech-style.md) | 外企 / 硅谷 Big Tech | 英文 Offer Email + Formal PDF（At-will / Equity 4-yr Vesting / Clawback / PIIA） |
 | [soe-bank-style.md](soe-bank-style.md) | 国有银行总行 / 央企 | 行政红头公文体（体检、政审三龄两历、档案转递、落户指标） |
 | [postgrad-and-study-style.md](postgrad-and-study-style.md) | 考研拟录取 & 留学 Admit | 研招办拟录取/调档函规范、海外研究生院 Admission + Scholarship + Deposit 规范 |
+| [top-brands-and-universities.md](top-brands-and-universities.md) | 热门大厂 / AI / 顶尖名校 | OpenAI、DeepSeek、网易游戏、腾讯、字节、北大红、清华紫风格映射表 |
 
 ## 版式视觉参考图（`refer/images/`，2x 高清脱敏示例）
 > 为保护隐私及规避伪造公章/商标侵权风险，以下为依据公开规范绘制的**原创脱敏高仿真版式参考图**（所有品牌、域名、编号与印章均为模拟示例）。
