@@ -191,9 +191,9 @@
         <button id="btnPlay" class="btn btn-primary">▶ 播放预览</button>
         <button id="btnRestart" class="btn btn-ghost">↺ 重头播放</button>
         <button id="btnSoundToggle" class="btn btn-ghost">🔊 音效：开</button>
-        <button id="btnExport" class="btn btn-record">● 一键导出视频 (.webm)</button>
+        <button id="btnExport" class="btn btn-record">● 一键导出视频 (.mp4)</button>
       </div>
-      <div id="statusBar" class="status-bar">点击「播放预览」看效果；点击「一键导出视频」会自动从头播放并录制带声音的 1080×1920 视频文件。</div>
+      <div id="statusBar" class="status-bar">点击「播放预览」看效果；点击「一键导出视频」会自动从头播放并录制带声音的 1080×1920 <strong>MP4</strong> 视频文件。</div>
 
       <h2>20.5 秒分镜结构</h2>
       <div class="storyboard">
@@ -205,7 +205,7 @@
       </div>
 
       <div class="tips">
-        <strong>导出小贴士：</strong>导出的 <code>.webm</code> 可直接上传 B站 / 网页端小红书，或拖进<strong>剪映 / Premiere</strong>一键转 MP4 并叠加你喜欢的 BGM。全程在浏览器本地合成，零水印、零上传。
+        <strong>导出小贴士：</strong>新版 Chrome / Edge / Safari 已原生支持直接导出 <strong><code>.mp4</code></strong>，可直接发布小红书 / 抖音 / 朋友圈 / 视频号。若旧版浏览器不支持原生 MP4 录制，会自动给出提示并降级为 <code>.webm</code>。全程在浏览器本地合成，零水印、零上传。
       </div>
     </div>
   </div>
@@ -910,11 +910,38 @@
         document.getElementById("btnPlay").textContent = "▶ 播放预览";
       }
 
+      function pickBestMimeType() {
+        const mp4Candidates = [
+          'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+          'video/mp4;codecs="avc1.4D401F,mp4a.40.2"',
+          'video/mp4;codecs="avc1.640028,mp4a.40.2"',
+          'video/mp4;codecs=avc1,mp4a.40.2',
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+        ];
+        for (const m of mp4Candidates) {
+          if (MediaRecorder.isTypeSupported(m)) {
+            return { mime: m, ext: "mp4", baseType: "video/mp4" };
+          }
+        }
+        const webmCandidates = [
+          "video/webm;codecs=vp9,opus",
+          "video/webm;codecs=vp8,opus",
+          "video/webm",
+        ];
+        for (const m of webmCandidates) {
+          if (MediaRecorder.isTypeSupported(m)) {
+            return { mime: m, ext: "webm", baseType: "video/webm" };
+          }
+        }
+        return { mime: "", ext: "webm", baseType: "video/webm" };
+      }
+
       function startExport() {
         if (recording) return;
         const status = document.getElementById("statusBar");
         if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
-          status.textContent = "当前浏览器不支持内置录制，建议使用最新版 Chrome / Edge 打开本页导出。";
+          status.textContent = "当前浏览器不支持内置录制，建议使用最新版 Chrome / Edge 打开本页导出 MP4。";
           return;
         }
         ensureAudio();
@@ -924,9 +951,19 @@
           tracks.push(...audioDest.stream.getAudioTracks());
         }
         const combined = new MediaStream(tracks);
-        const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+        const chosen = pickBestMimeType();
         recordedChunks = [];
-        mediaRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(combined);
+        try {
+          mediaRecorder = chosen.mime
+            ? new MediaRecorder(combined, { mimeType: chosen.mime, videoBitsPerSecond: 6000000 })
+            : new MediaRecorder(combined);
+        } catch (err) {
+          // Fallback if selected codec combo throws on older engine
+          mediaRecorder = new MediaRecorder(combined);
+        }
+
+        const finalExt = mediaRecorder.mimeType && mediaRecorder.mimeType.includes("mp4") ? "mp4" : "webm";
+        const finalType = finalExt === "mp4" ? "video/mp4" : "video/webm";
 
         mediaRecorder.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) recordedChunks.push(e.data);
@@ -934,21 +971,26 @@
         mediaRecorder.onstop = () => {
           recording = false;
           document.getElementById("btnExport").disabled = false;
-          document.getElementById("btnExport").textContent = "● 一键导出视频 (.webm)";
-          const blob = new Blob(recordedChunks, { type: "video/webm" });
+          document.getElementById("btnExport").textContent = `● 一键导出视频 (.mp4)`;
+          const blob = new Blob(recordedChunks, { type: finalType });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `offer-simulator-promo-9x16.webm`;
+          const fileName = `offer-simulator-promo-9x16.${finalExt}`;
+          a.download = fileName;
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 3000);
-          status.textContent = `导出成功！（${(blob.size / 1024 / 1024).toFixed(2)} MB）已保存为 offer-simulator-promo-9x16.webm，可直接发 B站/小红书 或导入剪映。`;
+          status.textContent = finalExt === "mp4"
+            ? `MP4 导出成功！（${(blob.size / 1024 / 1024).toFixed(2)} MB）已保存为 ${fileName}，可直接发抖音 / 小红书 / 朋友圈。`
+            : `当前浏览器暂不支持原生 MP4 编码，已降级导出为 ${fileName}（${(blob.size / 1024 / 1024).toFixed(2)} MB），建议换新版 Chrome / Edge 重试。`;
         };
 
         recording = true;
         document.getElementById("btnExport").disabled = true;
         document.getElementById("btnExport").textContent = "正在录制（约 20 秒）…";
-        status.textContent = "正在实时录制 1080×1920 竖屏宣传片 + 音效，请保持本标签页在前台不要切换…";
+        status.textContent = finalExt === "mp4"
+          ? "正在实时录制 1080×1920 MP4 竖屏宣传片 + 音效，请保持本标签页在前台不要切换…"
+          : "当前浏览器未报告 MP4 编码支持，正在降级录制 WebM（建议用新版 Chrome / Edge 导出原生 MP4）…";
         mediaRecorder.start(250);
         startPlayback(true);
       }
@@ -974,9 +1016,15 @@
         renderFrame(t);
       });
 
-      // Render crisp hero frame on load
+      // Render crisp hero frame on load & report MP4 support
       t = 5.4;
       renderFrame(t);
+      if (typeof MediaRecorder !== "undefined") {
+        const probe = pickBestMimeType();
+        if (probe.ext === "mp4") {
+          document.getElementById("statusBar").textContent = "已检测到当前浏览器支持原生 MP4 录制！点击「一键导出视频 (.mp4)」即可直接导出 1080×1920 带音效 MP4。";
+        }
+      }
     })();
   </script>
 </body>
