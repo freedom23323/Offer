@@ -5,7 +5,7 @@
   const A = window.OfferAudio;
   const E = window.OfferExport;
 
-  const STORAGE_KEY = "offer_sim_state_v2";
+  const STORAGE_KEY = "offer_sim_state_v3";
   const PROFILE_KEY = "offer_sim_profile_v1";
 
   const ICONS = {
@@ -68,8 +68,8 @@
     composerEmailId: null,
     // Auto-drop continuous offer mode (default ON, initial pool: 马哈鱼游戏 only)
     autoDropEnabled: true,
-    autoDropMinSec: 10,
-    autoDropMaxSec: 60,
+    autoDropMinSec: 3,
+    autoDropMaxSec: 20,
     autoDropTracks: ["offer"],
     autoDropTiers: ["solid", "ideal", "ssp"],
     autoDropBrandIds: ["mahafish"], // empty = all brands matching selected tracks
@@ -1372,8 +1372,8 @@
     clearPendingTimers();
     clearAutoDropTimer();
     state.autoDropEnabled = true;
-    state.autoDropMinSec = 10;
-    state.autoDropMaxSec = 60;
+    state.autoDropMinSec = 3;
+    state.autoDropMaxSec = 20;
     state.autoDropTracks = ["offer"];
     state.autoDropBrandIds = ["mahafish"];
     state.autoDropOnlyCustom = false;
