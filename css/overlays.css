@@ -829,6 +829,49 @@
 }
 
 @media (max-width: 680px) {
+  .modal-backdrop {
+    padding: 8px;
+  }
+  .console-dialog {
+    max-height: 92dvh;
+    border-radius: 12px;
+  }
+  .console-header {
+    padding: 14px 14px 10px;
+  }
+  .console-header h2 {
+    font-size: 15px;
+  }
+  .console-tabs {
+    padding: 0 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .console-tab {
+    padding: 10px 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 12.5px;
+  }
+  .console-body {
+    padding: 14px 12px 18px;
+  }
+  .pool-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pool-label {
+    width: auto;
+    padding-top: 0;
+  }
+  .console-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .console-footer button {
+    width: 100%;
+    justify-content: center;
+  }
   .form-grid, .form-grid-4, .brand-manager-list, .skin-cards, .quick-mode-grid {
     grid-template-columns: 1fr;
   }
@@ -838,9 +881,13 @@
   .share-body {
     flex-direction: column;
     align-items: center;
+    padding: 12px;
   }
   #shareCanvas {
-    width: 260px;
-    height: 335px;
+    width: min(260px, 78vw);
+    height: auto;
+  }
+  .lock-time {
+    font-size: 62px;
   }
 }

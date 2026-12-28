@@ -413,13 +413,46 @@
 }
 
 @media (max-width: 840px) {
-  .a4-sheet {
-    width: calc(100vw - 24px);
-    min-height: auto;
-    padding: 28px 22px 24px;
+  .pdf-toolbar {
+    padding: 0 8px;
+    gap: 4px;
+    height: 48px;
   }
-  .pdf-file-name {
-    max-width: 120px;
+  .pdf-toolbar-left, .pdf-toolbar-center, .pdf-toolbar-right {
+    gap: 3px;
+  }
+  .pdf-file-name, .pdf-sep {
+    display: none;
+  }
+  .pdf-page-indicator, .pdf-zoom-label {
+    font-size: 11px;
+    min-width: 34px;
+  }
+  .pdf-tool-btn {
+    min-width: 26px;
+    height: 28px;
+    font-size: 16px;
+  }
+  .pdf-action-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+    height: 28px;
+  }
+  .pdf-viewport {
+    padding: 14px 8px 40px;
+  }
+  .a4-sheet {
+    width: calc(100vw - 16px);
+    min-height: auto;
+    padding: 22px 14px 20px;
+    overflow-x: auto;
+  }
+  .a4-doc-title {
+    font-size: 17px;
+  }
+  .a4-redhead-title {
+    font-size: 19px;
+    letter-spacing: 2px;
   }
   .a4-header {
     flex-direction: column;
@@ -429,13 +462,36 @@
   .a4-header-right {
     text-align: left;
   }
+  .a4-table {
+    font-size: 11px;
+  }
+  .a4-table th, .a4-table td {
+    padding: 6px 6px;
+    word-break: break-word;
+  }
   .a4-table th {
-    width: 98px;
+    width: 72px;
+  }
+  .a4-sign-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-top: 22px;
+  }
+  .a4-seal-wrap {
+    width: 100%;
+    min-width: 0;
+    text-align: right;
   }
   .mock-seal {
-    width: 96px;
-    height: 96px;
-    right: -4px;
-    top: -22px;
+    width: 90px;
+    height: 90px;
+    right: 4px;
+    top: -16px;
+  }
+  .a4-footer {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 9.5px;
   }
 }

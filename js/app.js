@@ -5,7 +5,7 @@
   const A = window.OfferAudio;
   const E = window.OfferExport;
 
-  const STORAGE_KEY = "offer_sim_state_v1";
+  const STORAGE_KEY = "offer_sim_state_v2";
   const PROFILE_KEY = "offer_sim_profile_v1";
 
   const ICONS = {
@@ -66,13 +66,13 @@
     // Reply composer context
     composerMode: null, // 'accept' | 'decline' | 'argue' | 'compose'
     composerEmailId: null,
-    // Auto-drop continuous offer mode (random interval range + configurable delivery pool)
-    autoDropEnabled: false,
+    // Auto-drop continuous offer mode (default ON, initial pool: 马哈鱼游戏 only)
+    autoDropEnabled: true,
     autoDropMinSec: 10,
     autoDropMaxSec: 60,
-    autoDropTracks: ["offer", "postgrad", "study", "civil"],
+    autoDropTracks: ["offer"],
     autoDropTiers: ["solid", "ideal", "ssp"],
-    autoDropBrandIds: [], // empty = all brands matching selected tracks
+    autoDropBrandIds: ["mahafish"], // empty = all brands matching selected tracks
     autoDropOnlyCustom: false,
     autoDropIncludeReject: false,
     autoDropTimer: null,
@@ -146,7 +146,7 @@
       if (parsed && Array.isArray(parsed.emails) && parsed.emails.length > 0) {
         state.skin = parsed.skin || "domestic";
         state.soundEnabled = parsed.soundEnabled !== false;
-        state.autoDropEnabled = !!parsed.autoDropEnabled;
+        state.autoDropEnabled = typeof parsed.autoDropEnabled === "boolean" ? parsed.autoDropEnabled : true;
         if (typeof parsed.autoDropMinSec === "number") state.autoDropMinSec = Math.max(3, parsed.autoDropMinSec);
         if (typeof parsed.autoDropMaxSec === "number") state.autoDropMaxSec = Math.max(state.autoDropMinSec, parsed.autoDropMaxSec);
         if (Array.isArray(parsed.autoDropTracks) && parsed.autoDropTracks.length) state.autoDropTracks = parsed.autoDropTracks;
@@ -1371,7 +1371,12 @@
   function resetDemoInbox(restoreDefaultUser = false) {
     clearPendingTimers();
     clearAutoDropTimer();
-    state.autoDropEnabled = false;
+    state.autoDropEnabled = true;
+    state.autoDropMinSec = 10;
+    state.autoDropMaxSec = 60;
+    state.autoDropTracks = ["offer"];
+    state.autoDropBrandIds = ["mahafish"];
+    state.autoDropOnlyCustom = false;
     syncAutoDropUI();
     if (restoreDefaultUser) {
       state.user = { name: "林致远", email: "zhiyuan.lin@foxmail.com" };
@@ -1409,6 +1414,8 @@
       hideCompInBody: true,
     });
     scheduleIncomingEmail(hero, 3);
+    // Keep auto-drop running continuously (random 10~60s interval, initial pool: 马哈鱼游戏)
+    scheduleNextAutoDrop(3000 + getNextAutoDropMs());
   }
 
   function escapeHtml(str) {

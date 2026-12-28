@@ -102,3 +102,13 @@ body.skin-modern .btn-accept {
 body.skin-modern .btn-secondary-outline {
   border-radius: 20px;
 }
+
+@media (max-width: 768px) {
+  body.skin-modern .mail-header {
+    padding: 8px 10px 9px;
+  }
+  body.skin-modern .mail-list-pane {
+    border-radius: 0;
+    border-left: none;
+  }
+}
