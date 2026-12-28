@@ -5,8 +5,8 @@
   const A = window.OfferAudio;
   const E = window.OfferExport;
 
-  const STORAGE_KEY = "offer_sim_state_v3";
-  const PROFILE_KEY = "offer_sim_profile_v1";
+  const STORAGE_KEY = "offer_sim_state_v4";
+  const PROFILE_KEY = "offer_sim_profile_v2";
 
   const ICONS = {
     inbox: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
@@ -51,8 +51,8 @@
     showSenderDetails: false,
     expandedThreads: {},
     user: {
-      name: "林致远",
-      email: "zhiyuan.lin@foxmail.com",
+      name: "猫猫",
+      email: "maomao@foxmail.com",
     },
     customBrands: [],
     emails: [],
@@ -108,7 +108,7 @@
       if (p && p.user && p.user.name) {
         state.user = {
           name: p.user.name,
-          email: p.user.email || "zhiyuan.lin@foxmail.com",
+          email: p.user.email || "maomao@foxmail.com",
         };
       }
       if (typeof p.soundEnabled === "boolean") state.soundEnabled = p.soundEnabled;
@@ -198,8 +198,8 @@
   function applyUserProfileUpdate(newName, newEmail, syncExisting = true) {
     const oldName = state.user.name;
     const oldEmail = state.user.email;
-    const cleanName = (newName || "").trim() || oldName || "林致远";
-    const cleanEmail = (newEmail || "").trim() || oldEmail || "zhiyuan.lin@foxmail.com";
+    const cleanName = (newName || "").trim() || oldName || "猫猫";
+    const cleanEmail = (newEmail || "").trim() || oldEmail || "maomao@foxmail.com";
 
     state.user = { name: cleanName, email: cleanEmail };
 
@@ -1379,7 +1379,7 @@
     state.autoDropOnlyCustom = false;
     syncAutoDropUI();
     if (restoreDefaultUser) {
-      state.user = { name: "林致远", email: "zhiyuan.lin@foxmail.com" };
+      state.user = { name: "猫猫", email: "maomao@foxmail.com" };
       saveProfileOnly();
     }
     state.folder = "inbox";
@@ -1670,8 +1670,8 @@
     });
     $("btnGenerateSend").addEventListener("click", () => {
       const brand = T.getBrandById(getAllBrands(), $("cfgBrand").value);
-      const name = $("cfgName").value.trim() || "林致远";
-      const email = $("cfgEmail").value.trim() || "zhiyuan.lin@foxmail.com";
+      const name = $("cfgName").value.trim() || "猫猫";
+      const email = $("cfgEmail").value.trim() || "maomao@foxmail.com";
       state.user = { name, email };
       syncUserProfileUI();
 
@@ -1803,9 +1803,9 @@
       showToast(`默认设置已保存：${name}`);
     });
     $("btnRestoreDemoUser").addEventListener("click", () => {
-      applyUserProfileUpdate("林致远", "zhiyuan.lin@foxmail.com", true);
+      applyUserProfileUpdate("猫猫", "maomao@foxmail.com", true);
       syncProfileSettingsTab();
-      showToast("已恢复默认演示名：林致远");
+      showToast("已恢复默认演示名：猫猫");
     });
 
     // Share Card Modal

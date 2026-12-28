@@ -16,7 +16,7 @@
       senderShort: opts.short || opts.sender.slice(0, 1),
       senderColor: opts.color || "#64748b",
       email: opts.email,
-      to: opts.to || "zhiyuan.lin@foxmail.com",
+      to: opts.to || "maomao@foxmail.com",
       cc: "",
       subject: opts.subject,
       snippet: opts.snippet,
