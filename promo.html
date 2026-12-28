@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offer 模拟器 · 宣传片制作台（9:16 竖屏）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0b1020;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      gap: 16px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .title-wrap h1 { font-size: 18px; font-weight: 700; color: #fff; }
+    .title-wrap p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .back-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+    }
+    .back-link:hover { background: rgba(59, 130, 246, 0.14); }
+    .studio {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .stage-wrap {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas#promoCanvas {
+      width: 336px;
+      height: 597px;
+      border-radius: 12px;
+      background: #050814;
+      display: block;
+    }
+    .timeline-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-family: ui-monospace, monospace;
+    }
+    .timeline-row input[type="range"] { flex: 1; accent-color: #3b82f6; cursor: pointer; }
+    .panel {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel h2 { font-size: 15px; font-weight: 600; color: #f9fafb; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-record { background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.12); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; color: #94a3b8; }
+    .field input[type="text"] {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #1f2937;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .status-bar {
+      font-size: 12.5px;
+      color: #93c5fd;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.28);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+    .storyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .sb-time {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #60a5fa;
+      flex-shrink: 0;
+      padding-top: 2px;
+      width: 68px;
+    }
+    .sb-text strong { color: #f8fafc; }
+    .sb-text span { color: #94a3b8; display: block; font-size: 11.8px; }
+    .tips {
+      font-size: 11.8px;
+      line-height: 1.6;
+      color: #94a3b8;
+      border-top: 1px dashed rgba(255,255,255,0.1);
+      padding-top: 12px;
+    }
+    @media (max-width: 820px) {
+      .studio { grid-template-columns: 1fr; justify-items: center; }
+      .panel { width: 100%; }
+      canvas#promoCanvas { width: min(320px, 86vw); height: auto; aspect-ratio: 9 / 16; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title-wrap">
+      <h1>Offer 模拟器 · 宣传片制作台</h1>
+      <p>1080×1920 竖屏 9:16（小红书 / 抖音 / 视频号 / 朋友圈），含合成音效，一键导出真实视频文件</p>
+    </div>
+    <a class="back-link" href="./index.html">← 返回模拟器</a>
+  </div>
+
+  <div class="studio">
+    <div class="stage-wrap">
+      <canvas id="promoCanvas" width="1080" height="1920"></canvas>
+      <div class="timeline-row">
+        <span id="timeCur">00.0s</span>
+        <input id="scrubber" type="range" min="0" max="20.5" step="0.05" value="0" />
+        <span>20.5s</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>控制与导出</h2>
+      <div class="field">
+        <label for="heroNameInput">宣传片收件人姓名（实时生效）</label>
+        <input id="heroNameInput" type="text" value="猫猫" maxlength="16" placeholder="如：猫猫" />
+      </div>
+      <div class="controls">
+        <button id="btnPlay" class="btn btn-primary">▶ 播放预览</button>
+        <button id="btnRestart" class="btn btn-ghost">↺ 重头播放</button>
+        <button id="btnSoundToggle" class="btn btn-ghost">🔊 音效：开</button>
+        <button id="btnExport" class="btn btn-record">● 一键导出视频 (.webm)</button>
+      </div>
+      <div id="statusBar" class="status-bar">点击「播放预览」看效果；点击「一键导出视频」会自动从头播放并录制带声音的 1080×1920 视频文件。</div>
+
+      <h2>20.5 秒分镜结构</h2>
+      <div class="storyboard">
+        <div class="sb-item"><div class="sb-time">0.0–3.8s</div><div class="sb-text"><strong>钩子 · 深夜锁屏来信</strong><span>凌晨 23:58 震动叮咚，弹出「马哈鱼游戏」录用意向书通知横幅</span></div></div>
+        <div class="sb-item"><div class="sb-time">3.8–8.2s</div><div class="sb-text"><strong>高潮 · 打开瞬间的喜悦</strong><span>天蓝票券海报 + 探头小鱼助手 + 蓝粉胶囊按钮，点击「接受」洒出微彩带</span></div></div>
+        <div class="sb-item"><div class="sb-time">8.2–13.0s</div><div class="sb-text"><strong>快剪 · 19 套梦中情司与名校</strong><span>OpenMind AI / 深探求索 / 网翼 / 腾跃 / 节拍跳动 / 燕园北大红 / 水木清华紫</span></div></div>
+        <div class="sb-item"><div class="sb-time">13.0–16.8s</div><div class="sb-text"><strong>细节 · 不止一张假截图</strong><span>展示 A4 双页 PDF 薪酬明细 + 模拟示例章 + 历史流程链 + 谈薪回信 + 隐私打码</span></div></div>
+        <div class="sb-item"><div class="sb-time">16.8–20.5s</div><div class="sb-text"><strong>收尾 · 引导体验与反馈</strong><span>高亮展示体验地址 freedom23323.github.io/Offer，评论区征集下一家厂牌</span></div></div>
+      </div>
+
+      <div class="tips">
+        <strong>导出小贴士：</strong>导出的 <code>.webm</code> 可直接上传 B站 / 网页端小红书，或拖进<strong>剪映 / Premiere</strong>一键转 MP4 并叠加你喜欢的 BGM。全程在浏览器本地合成，零水印、零上传。
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 20.5;
+      const W = 1080;
+      const H = 1920;
+      const canvas = document.getElementById("promoCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let t = 0;
+      let playing = false;
+      let lastTs = 0;
+      let rafId = null;
+      let soundOn = true;
+      let recording = false;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let heroName = "猫猫";
+
+      // Audio state
+      let audioCtx = null;
+      let audioDest = null;
+      const firedSfx = new Set();
+
+      const BRAND_CARDS = [
+        { name: "OpenMind AI", sub: "Member of Technical Staff · PPUs", tag: "San Francisco", color: "#111827", accent: "#e5e7eb", badge: "OM" },
+        { name: "深探求索 DeepQuest", sub: "深度学习研究员 - AGI · 14~16 薪", tag: "杭州 / 北京", color: "#3b5bff", accent: "#93c5fd", badge: "DQ" },
+        { name: "网翼游戏（热爱者互娱）", sub: "游戏引擎研发 · 爆款项目年终", tag: "纯粹热爱", color: "#c8161d", accent: "#fca5a5", badge: "翼" },
+        { name: "腾跃科技 TengYue", sub: "后台开发工程师 · 安居免息计划", tag: "科技向善", color: "#0052d9", accent: "#93c5fd", badge: "腾" },
+        { name: "节拍跳动 BeatLeap", sub: "产品经理 / 算法 · Always Day 1", tag: "房补 + RSU", color: "#3370ff", accent: "#bfdbfe", badge: "节" },
+        { name: "燕园大学", sub: "拟录取通知 · 人工智能（硕士）", tag: "北大红", color: "#8b0012", accent: "#fecaca", badge: "燕" },
+        { name: "水木大学", sub: "拟录取通知 · 计算机科学（硕士）", tag: "清华紫", color: "#660874", accent: "#e9d5ff", badge: "水" },
+      ];
+
+      // Confetti particles (seeded deterministically so scrubbing looks crisp!)
+      const CONFETTI = Array.from({ length: 64 }, (_, i) => {
+        const s1 = Math.sin(i * 12.9898) * 43758.5453;
+        const s2 = Math.sin(i * 78.233) * 43758.5453;
+        const s3 = Math.sin(i * 39.425) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const r2 = s2 - Math.floor(s2);
+        const r3 = s3 - Math.floor(s3);
+        const colors = ["#3b82f6", "#ec4899", "#fbbf24", "#10b981", "#6366f1", "#f97316"];
+        return {
+          vx: (r1 - 0.5) * 900,
+          vy: -420 - r2 * 580,
+          size: 12 + r3 * 14,
+          rot: r1 * Math.PI * 2,
+          vr: (r2 - 0.5) * 10,
+          color: colors[i % colors.length],
+        };
+      });
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function norm(val, a, b) { return clamp((val - a) / (b - a), 0, 1); }
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeOutBack(x) {
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+      function easeInOutQuad(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+
+      function rr(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      /* Audio synthesizer (routes to speakers + MediaStreamDestination for export) */
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          audioDest = audioCtx.createMediaStreamDestination();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, vol, type = "sine", delay = 0) {
+        if (!soundOn) return;
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(ac.destination);
+        if (audioDest) g.connect(audioDest);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      }
+
+      function playChime() {
+        playTone(880, 0.28, 0.12, "sine", 0);
+        playTone(1174.66, 0.48, 0.1, "sine", 0.09);
+      }
+      function playPop(pitch = 1) {
+        playTone(420 * pitch, 0.11, 0.07, "triangle", 0);
+      }
+      function playCelebrate() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.42, 0.08, "sine", i * 0.07));
+      }
+      function playPadBed() {
+        // Gentle warm ambient chords across key beats
+        playTone(220, 3.6, 0.025, "sine", 0);
+        playTone(261.63, 3.6, 0.02, "sine", 0);
+        playTone(329.63, 3.6, 0.018, "sine", 0);
+      }
+
+      function triggerTimelineSfx(curT) {
+        const cues = [
+          ["s0", 0.05, () => playPadBed()],
+          ["chime1", 1.25, () => playChime()],
+          ["tap1", 3.15, () => playPop(1.3)],
+          ["rev", 3.85, () => playChime()],
+          ["acc", 6.8, () => playCelebrate()],
+          ["c0", 8.4, () => playPop(0.95)],
+          ["c1", 9.0, () => playPop(1.02)],
+          ["c2", 9.6, () => playPop(1.1)],
+          ["c3", 10.2, () => playPop(1.18)],
+          ["c4", 10.8, () => playPop(1.25)],
+          ["c5", 11.4, () => playPop(1.34)],
+          ["c6", 12.0, () => playPop(1.45)],
+          ["pdf", 13.1, () => playChime()],
+          ["cta", 16.9, () => playCelebrate()],
+        ];
+        cues.forEach(([id, at, fn]) => {
+          if (curT >= at && curT < at + 0.35 && !firedSfx.has(id)) {
+            firedSfx.add(id);
+            fn();
+          }
+        });
+      }
+
+      function drawCaptionBar(title, sub, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const grad = ctx.createLinearGradient(0, H - 360, 0, H);
+        grad.addColorStop(0, "rgba(5,8,20,0)");
+        grad.addColorStop(0.55, "rgba(5,8,20,0.68)");
+        grad.addColorStop(1, "rgba(5,8,20,0.9)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, H - 360, W, 360);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 54px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText(title, W / 2, H - 180);
+        if (sub) {
+          ctx.fillStyle = "rgba(219,234,254,0.88)";
+          ctx.font = "500 32px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText(sub, W / 2, H - 116);
+        }
+        ctx.restore();
+      }
+
+      function drawMascot(cx, cy, scale) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        // Back hair
+        ctx.fillStyle = "#eef4ff";
+        ctx.beginPath(); ctx.ellipse(0, -10, 56, 48, 0, 0, Math.PI * 2); ctx.fill();
+        // Shirt
+        ctx.fillStyle = "#ffe98a";
+        ctx.beginPath(); ctx.moveTo(-34, 30); ctx.lineTo(34, 30); ctx.lineTo(44, 62); ctx.lineTo(-44, 62); ctx.closePath(); ctx.fill();
+        // Face
+        ctx.fillStyle = "#fff2e6";
+        ctx.beginPath(); ctx.ellipse(0, -4, 42, 36, 0, 0, Math.PI * 2); ctx.fill();
+        // Blush
+        ctx.fillStyle = "rgba(255,184,204,0.6)";
+        ctx.beginPath(); ctx.ellipse(-26, 7, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(26, 7, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Wink left eye
+        ctx.strokeStyle = "#8a5a44"; ctx.lineWidth = 4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-26, -2); ctx.quadraticCurveTo(-16, -9, -8, -2); ctx.stroke();
+        // Right amber eye
+        ctx.fillStyle = "#7c2d12"; ctx.beginPath(); ctx.ellipse(18, -1, 10, 11.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ea580c"; ctx.beginPath(); ctx.ellipse(18, 1, 8, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.ellipse(18, 2, 4.5, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(14, -5, 3, 0, Math.PI * 2); ctx.fill();
+        // Glasses
+        ctx.strokeStyle = "#e2b99b"; ctx.lineWidth = 3; ctx.fillStyle = "rgba(255,255,255,0.18)";
+        ctx.beginPath(); ctx.arc(-18, -2, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(18, -2, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Smile
+        ctx.strokeStyle = "#b46b5a"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-5, 16); ctx.quadraticCurveTo(0, 21, 5, 16); ctx.stroke();
+        // Hair bangs
+        ctx.fillStyle = "#f7faff";
+        ctx.beginPath(); ctx.arc(0, -24, 48, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+        // Original "M" clip
+        ctx.save(); ctx.translate(-32, -46); ctx.rotate(-0.35);
+        ctx.fillStyle = "#fff"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 20, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ec4899"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("M", 0, 6);
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* Scene 1: Midnight Lock Screen Hook (0 - 3.8s) */
+      function drawScene1(localT) {
+        const bg = ctx.createRadialGradient(W * 0.25, H * 0.18, 60, W * 0.5, H * 0.5, 1300);
+        bg.addColorStop(0, "#243b6b");
+        bg.addColorStop(0.5, "#11182c");
+        bg.addColorStop(1, "#060913");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top phone status
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "600 28px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("5G", 64, 84);
+        ctx.textAlign = "right";
+        ctx.fillText("86%", W - 64, 84);
+
+        // Clock
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = "500 44px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText("12月28日 星期一", W / 2, 260);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 218px -apple-system, 'Segoe UI', sans-serif";
+        ctx.fillText("23:58", W / 2, 468);
+
+        // Incoming Notification Banner at 1.25s
+        const nIn = easeOutBack(norm(localT, 1.2, 1.75));
+        if (localT >= 1.2) {
+          const shake = localT < 1.5 ? Math.sin(localT * 60) * 8 * (1 - norm(localT, 1.2, 1.5)) : 0;
+          const by = 600 + (1 - nIn) * -140;
+          ctx.save();
+          ctx.translate(shake, 0);
+          ctx.globalAlpha = clamp(norm(localT, 1.2, 1.45), 0, 1);
+          // Glow
+          ctx.shadowColor = "rgba(59,130,246,0.45)";
+          ctx.shadowBlur = 46;
+          rr(70, by, W - 140, 232, 40);
+          ctx.fillStyle = "rgba(246,249,255,0.94)";
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Icon
+          rr(112, by + 48, 92, 92, 22);
+          const ig = ctx.createLinearGradient(112, by + 48, 204, by + 140);
+          ig.addColorStop(0, "#2563eb"); ig.addColorStop(1, "#4f46e5");
+          ctx.fillStyle = ig; ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.font = "800 46px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("M", 158, by + 111);
+
+          // Text
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#64748b"; ctx.font = "500 28px 'PingFang SC', sans-serif";
+          ctx.fillText("星邮 Mail", 232, by + 76);
+          ctx.textAlign = "right";
+          ctx.fillText("刚刚", W - 112, by + 76);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a"; ctx.font = "700 36px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText("马哈鱼校园招聘（小鱼助手）", 232, by + 128);
+          ctx.fillStyle = "#334155"; ctx.font = "500 32px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText(`【录用意向书】Hi, ${heroName}！请查收`, 232, by + 178);
+          ctx.restore();
+        }
+
+        // Tap ripple at 3.1s
+        if (localT >= 3.05) {
+          const rp = norm(localT, 3.05, 3.65);
+          ctx.save();
+          ctx.strokeStyle = `rgba(96,165,250,${1 - rp})`;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(W / 2, 720, 40 + rp * 220, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const capA = easeOutCubic(norm(localT, 0.25, 0.8));
+        if (localT < 1.35) {
+          drawCaptionBar("熬夜等 Offer 的第 47 天…", "每一次屏幕亮起，都心跳加速", capA);
+        } else {
+          drawCaptionBar("叮——！你有一封新邮件", "点击横幅，复刻打开 Offer 那一秒", easeOutCubic(norm(localT, 1.35, 1.7)));
+        }
+      }
+
+      /* Scene 2: MahaFish Poster Card Reveal + Accept Confetti (3.8 - 8.2s) */
+      function drawScene2(localT) {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#5da4f5");
+        bg.addColorStop(0.4, "#97cafe");
+        bg.addColorStop(0.75, "#e0f1ff");
+        bg.addColorStop(1, "#ffffff");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Giant subtle background typography
+        ctx.fillStyle = "rgba(255,255,255,0.2)";
+        ctx.font = "900 220px 'Arial Black', Impact, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("TECH", W / 2, 230);
+        ctx.font = "900 190px 'Arial Black', Impact, sans-serif";
+        ctx.fillText("MAKER", W / 2, 415);
+
+        const enter = easeOutBack(norm(localT, 0, 0.65));
+        ctx.save();
+        ctx.translate(W / 2, 930);
+        ctx.scale(0.84 + 0.16 * enter, 0.84 + 0.16 * enter);
+
+        // Mascot peeking
+        drawMascot(0, -458, 2.35);
+
+        // Tilted blue backing card
+        ctx.save();
+        ctx.rotate(-0.04);
+        rr(-412, -372, 824, 836, 48);
+        ctx.fillStyle = "#5ba4f5";
+        ctx.fill();
+        ctx.restore();
+
+        // Main white ticket card
+        ctx.shadowColor = "rgba(30,64,175,0.18)";
+        ctx.shadowBlur = 50;
+        rr(-400, -372, 800, 820, 44);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Perforated ice-blue footer
+        ctx.save();
+        rr(-400, -372, 800, 820, 44);
+        ctx.clip();
+        ctx.fillStyle = "#d3ecff";
+        ctx.fillRect(-400, 290, 800, 170);
+        ctx.restore();
+
+        // Title
+        ctx.fillStyle = "rgba(246,200,95,0.75)";
+        ctx.font = "italic 600 62px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Joyful", -210, -230);
+
+        const tg = ctx.createLinearGradient(0, -250, 0, -140);
+        tg.addColorStop(0, "#1b7ff0"); tg.addColorStop(1, "#2a93ff");
+        ctx.fillStyle = tg;
+        ctx.font = "900 88px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("录用意向书", 0, -172);
+
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "700 54px 'PingFang SC', sans-serif";
+        ctx.fillText(`Hi, ${heroName}`, 0, -76);
+
+        ctx.fillStyle = "#4b5563";
+        ctx.font = "500 34px 'PingFang SC', sans-serif";
+        ctx.fillText("请收下这份属于你的马哈鱼录用意向书", 0, 8);
+        ctx.fillText("期待不久后，一起完成创造世界的约定！", 0, 62);
+
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "700 44px 'PingFang SC', sans-serif";
+        ctx.fillText("请问是否接受此意向书？", 0, 146);
+
+        // Two iconic pill buttons
+        const acceptPulse = localT >= 2.85 && localT <= 3.3 ? 0.92 + 0.08 * Math.sin((localT - 2.85) * 18) : 1;
+        ctx.save();
+        ctx.translate(-148, 224);
+        ctx.scale(acceptPulse, acceptPulse);
+        rr(-120, -40, 240, 80, 40);
+        ctx.fillStyle = "#4294f5";
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.font = "700 38px 'PingFang SC', sans-serif";
+        ctx.fillText("接受", 0, 13);
+        ctx.restore();
+
+        rr(28, 184, 240, 80, 40);
+        ctx.fillStyle = "#ff96c7";
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.font = "700 38px 'PingFang SC', sans-serif";
+        ctx.fillText("放弃", 148, 237);
+
+        ctx.fillStyle = "#243b53";
+        ctx.font = "500 28px 'PingFang SC', sans-serif";
+        ctx.fillText("campus@mahafish-games.example", 0, 380);
+        ctx.restore();
+
+        // Confetti burst after Accept click at localT = 2.95s
+        if (localT >= 2.95) {
+          const dt = localT - 2.95;
+          CONFETTI.forEach((p) => {
+            const px = W / 2 - 148 + p.vx * dt;
+            const py = 1120 + p.vy * dt + 0.5 * 980 * dt * dt;
+            const alpha = clamp(1 - dt / 1.45, 0, 1);
+            if (alpha <= 0) return;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(px, py);
+            ctx.rotate(p.rot + p.vr * dt);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+        }
+
+        drawCaptionBar("打开那一秒，心跳漏了一拍", "点击「接受」，体验专属高光时刻", easeOutCubic(norm(localT, 0.25, 0.75)));
+      }
+
+      /* Scene 3: Rapid Montage of 19 Dream Brands & Universities (8.2 - 13.0s) */
+      function drawScene3(localT) {
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#0b1120");
+        bg.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Animated counter
+        const countVal = Math.min(19, Math.floor(1 + norm(localT, 0.1, 3.8) * 18.9));
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#60a5fa";
+        ctx.font = "700 32px 'PingFang SC', sans-serif";
+        ctx.fillText("内置高仿真原创厂牌 & 顶尖名校", W / 2, 230);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 176px -apple-system, 'Segoe UI', sans-serif";
+        ctx.fillText(`${countVal}`, W / 2, 412);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 32px 'PingFang SC', sans-serif";
+        ctx.fillText("套真实风格模板 · 支持自定义添加", W / 2, 470);
+
+        // Flying card stack
+        BRAND_CARDS.forEach((b, i) => {
+          const appearAt = 0.2 + i * 0.6;
+          if (localT < appearAt) return;
+          const p = easeOutBack(norm(localT, appearAt, appearAt + 0.45));
+          const cardY = 600 + i * 116;
+          const slideX = (1 - p) * (i % 2 === 0 ? -700 : 700);
+          ctx.save();
+          ctx.translate(slideX, 0);
+          ctx.globalAlpha = clamp(p, 0, 1);
+          rr(90, cardY, W - 180, 100, 22);
+          ctx.fillStyle = "rgba(255,255,255,0.96)";
+          ctx.fill();
+          // Accent left bar
+          rr(90, cardY, 16, 100, 8);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+          // Logo badge
+          rr(126, cardY + 18, 64, 64, 16);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.font = "800 28px 'PingFang SC', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(b.badge, 158, cardY + 60);
+          // Text
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 32px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText(b.name, 212, cardY + 46);
+          ctx.fillStyle = "#475569";
+          ctx.font = "500 22px 'PingFang SC', sans-serif";
+          ctx.fillText(b.sub, 212, cardY + 79);
+          // Pill tag
+          ctx.textAlign = "right";
+          ctx.fillStyle = b.color;
+          ctx.font = "700 22px 'PingFang SC', sans-serif";
+          ctx.fillText(b.tag, W - 122, cardY + 58);
+          ctx.restore();
+        });
+
+        drawCaptionBar("3~20 秒自动随机投递", "OpenAI / DeepSeek / 网易 / 腾讯 / 字节 / 北大 / 清华风格", 1);
+      }
+
+      /* Scene 4: Immersion Details (PDF Viewer + Features) (13.0 - 16.8s) */
+      function drawScene4(localT) {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#1f2937");
+        bg.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const rise = easeOutCubic(norm(localT, 0, 0.7));
+        const yOff = (1 - rise) * 200;
+
+        // Crisp PDF frame
+        ctx.save();
+        ctx.translate(0, yOff);
+        rr(110, 210, W - 220, 1020, 24);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        rr(110, 210, W - 220, 74, 24);
+        ctx.fillStyle = "#323639";
+        ctx.fill();
+        ctx.fillRect(110, 250, W - 220, 34);
+        ctx.fillStyle = "#f1f3f4";
+        ctx.font = "600 24px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(`PDF · 【录用通知书】_${heroName}.pdf`, 146, 256);
+        ctx.textAlign = "right";
+        ctx.fillText("1 / 2 · 100%", W - 146, 256);
+
+        // Header line
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "center";
+        ctx.font = "800 44px 'PingFang SC', sans-serif";
+        ctx.fillText("录 用 通 知 书", W / 2, 390);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "500 22px monospace";
+        ctx.fillText("OFFICIAL OFFER OF EMPLOYMENT · CONFIDENTIAL", W / 2, 430);
+
+        // Compensation table
+        const rows = [
+          ["候选人", heroName],
+          ["月度 Base", "¥ 32,000 × 16 薪"],
+          ["绩效 / 年终", "¥ 50,000 ~ 120,000"],
+          ["签约奖金", "¥ 50,000（Sign-on）"],
+          ["期权 / 激励", "核心项目分红池 / RSU"],
+          ["年度总包参考", "约 ¥ 66.2 万 / 年"],
+        ];
+        rows.forEach((r, idx) => {
+          const ry = 490 + idx * 92;
+          ctx.fillStyle = idx === 5 ? "#eef4ff" : (idx % 2 === 0 ? "#f8fafc" : "#ffffff");
+          ctx.fillRect(160, ry, W - 320, 92);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(160, ry, W - 320, 92);
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 26px 'PingFang SC', sans-serif";
+          ctx.fillText(r[0], 190, ry + 56);
+          ctx.textAlign = "right";
+          ctx.fillStyle = idx === 5 ? "#1d4ed8" : "#0f172a";
+          ctx.font = `${idx === 5 ? 800 : 700} 29px 'PingFang SC', sans-serif`;
+          ctx.fillText(r[1], W - 190, ry + 56);
+        });
+
+        // Mock seal
+        ctx.save();
+        ctx.translate(W - 270, 1085);
+        ctx.rotate(-0.22);
+        ctx.strokeStyle = "rgba(200,38,38,0.75)";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.arc(0, 0, 86, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(200,38,38,0.85)";
+        ctx.textAlign = "center";
+        ctx.font = "700 24px 'PingFang SC', sans-serif";
+        ctx.fillText("★", 0, -24);
+        ctx.fillText("模拟示例章", 0, 18);
+        ctx.restore();
+        ctx.restore();
+
+        // Floating feature chips
+        const chips = ["完整面试会话链", "沟通谈薪延迟回信", "一键隐私打码", "纯本地存储零上传"];
+        chips.forEach((txt, i) => {
+          const cp = easeOutBack(norm(localT, 0.75 + i * 0.22, 1.15 + i * 0.22));
+          if (cp <= 0) return;
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const cx = col === 0 ? 110 : 558;
+          const cy = 1280 + row * 94;
+          ctx.save();
+          ctx.globalAlpha = clamp(cp, 0, 1);
+          rr(cx, cy, 412, 74, 37);
+          ctx.fillStyle = "rgba(59,130,246,0.18)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(147,197,253,0.45)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#dbeafe";
+          ctx.textAlign = "center";
+          ctx.font = "600 28px 'PingFang SC', sans-serif";
+          ctx.fillText("✓ " + txt, cx + 206, cy + 47);
+          ctx.restore();
+        });
+
+        drawCaptionBar("不止是一张截图", "双页 A4 PDF · 真实噪音邮件 · 完整交互闭环", 1);
+      }
+
+      /* Scene 5: CTA + Feedback Hook (16.8 - 20.5s) */
+      function drawScene5(localT) {
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 80, W * 0.5, H * 0.5, 1300);
+        bg.addColorStop(0, "#1d4ed8");
+        bg.addColorStop(0.55, "#0f172a");
+        bg.addColorStop(1, "#050814");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const p = easeOutCubic(norm(localT, 0, 0.7));
+        ctx.save();
+        ctx.globalAlpha = p;
+
+        // Pill badge
+        rr(W / 2 - 200, 440, 400, 68, 34);
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        ctx.fill();
+        ctx.fillStyle = "#bfdbfe";
+        ctx.font = "700 28px 'PingFang SC', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Offer 模拟器 · 免费在线体验", W / 2, 485);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 94px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText("愿你梦里的那一封", W / 2, 690);
+        ctx.fillStyle = "#93c5fd";
+        ctx.fillText("早日真实落在收件箱", W / 2, 815);
+
+        // URL Card
+        rr(110, 960, W - 220, 150, 28);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 28px 'PingFang SC', sans-serif";
+        ctx.fillText("电脑 / 手机浏览器直接打开", W / 2, 1018);
+        ctx.fillStyle = "#1d4ed8";
+        ctx.font = "800 44px ui-monospace, Consolas, monospace";
+        ctx.fillText("freedom23323.github.io/Offer", W / 2, 1076);
+
+        // Feedback Hook
+        rr(120, 1185, W - 240, 130, 24);
+        ctx.fillStyle = "rgba(251,191,36,0.15)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251,191,36,0.55)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 34px 'PingFang SC', sans-serif";
+        ctx.fillText("评论区告诉我：还想加哪家梦中情司 / 梦校？", W / 2, 1262);
+
+        // Compliance disclaimer
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.font = "400 24px 'PingFang SC', sans-serif";
+        ctx.fillText("原创模拟体验 · 仅供目标激励与创意娱乐 · 非真实录用凭证", W / 2, 1780);
+        ctx.restore();
+      }
+
+      function renderFrame(curT) {
+        if (curT < 3.8) drawScene1(curT);
+        else if (curT < 8.2) drawScene2(curT - 3.8);
+        else if (curT < 13.0) drawScene3(curT - 8.2);
+        else if (curT < 16.8) drawScene4(curT - 13.0);
+        else drawScene5(curT - 16.8);
+
+        document.getElementById("timeCur").textContent = `${curT.toFixed(1).padStart(4, "0")}s`;
+        document.getElementById("scrubber").value = curT;
+      }
+
+      function loop(ts) {
+        if (!playing) return;
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        t += dt;
+        triggerTimelineSfx(t);
+        if (t >= DURATION) {
+          t = DURATION;
+          renderFrame(t);
+          stopPlayback();
+          if (recording && mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+          }
+          return;
+        }
+        renderFrame(t);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startPlayback(fromZero = false) {
+        ensureAudio();
+        if (fromZero || t >= DURATION) {
+          t = 0;
+          firedSfx.clear();
+        }
+        playing = true;
+        lastTs = 0;
+        document.getElementById("btnPlay").textContent = "❚❚ 暂停";
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function stopPlayback() {
+        playing = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        document.getElementById("btnPlay").textContent = "▶ 播放预览";
+      }
+
+      function startExport() {
+        if (recording) return;
+        const status = document.getElementById("statusBar");
+        if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+          status.textContent = "当前浏览器不支持内置录制，建议使用最新版 Chrome / Edge 打开本页导出。";
+          return;
+        }
+        ensureAudio();
+        const videoStream = canvas.captureStream(60);
+        const tracks = [...videoStream.getVideoTracks()];
+        if (audioDest && soundOn) {
+          tracks.push(...audioDest.stream.getAudioTracks());
+        }
+        const combined = new MediaStream(tracks);
+        const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+        recordedChunks = [];
+        mediaRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(combined);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          recording = false;
+          document.getElementById("btnExport").disabled = false;
+          document.getElementById("btnExport").textContent = "● 一键导出视频 (.webm)";
+          const blob = new Blob(recordedChunks, { type: "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `offer-simulator-promo-9x16.webm`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          status.textContent = `导出成功！（${(blob.size / 1024 / 1024).toFixed(2)} MB）已保存为 offer-simulator-promo-9x16.webm，可直接发 B站/小红书 或导入剪映。`;
+        };
+
+        recording = true;
+        document.getElementById("btnExport").disabled = true;
+        document.getElementById("btnExport").textContent = "正在录制（约 20 秒）…";
+        status.textContent = "正在实时录制 1080×1920 竖屏宣传片 + 音效，请保持本标签页在前台不要切换…";
+        mediaRecorder.start(250);
+        startPlayback(true);
+      }
+
+      // Events
+      document.getElementById("btnPlay").addEventListener("click", () => {
+        if (playing) stopPlayback();
+        else startPlayback(false);
+      });
+      document.getElementById("btnRestart").addEventListener("click", () => startPlayback(true));
+      document.getElementById("btnSoundToggle").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSoundToggle").textContent = soundOn ? "🔊 音效：开" : "🔇 音效：关";
+      });
+      document.getElementById("btnExport").addEventListener("click", startExport);
+      document.getElementById("heroNameInput").addEventListener("input", (e) => {
+        heroName = e.target.value.trim() || "猫猫";
+        renderFrame(t);
+      });
+      document.getElementById("scrubber").addEventListener("input", (e) => {
+        t = Number(e.target.value);
+        firedSfx.clear();
+        renderFrame(t);
+      });
+
+      // Render crisp hero frame on load
+      t = 5.4;
+      renderFrame(t);
+    })();
+  </script>
+</body>
+</html>
