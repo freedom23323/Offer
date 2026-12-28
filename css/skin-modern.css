@@ -1,0 +1,104 @@
+/* Skin 2: Modern International Mail (Gmail / Outlook inspired) */
+body.skin-modern {
+  --bg-app: #f6f8fc;
+  --bg-header: #f6f8fc;
+  --bg-sidebar: #f6f8fc;
+  --bg-list: #ffffff;
+  --bg-reading: #ffffff;
+  --bg-hover: #f2f5f9;
+  --bg-selected: #edf2fc;
+  --border-color: #e3e7ee;
+  --border-light: #f0f2f5;
+  --text-primary: #202124;
+  --text-secondary: #444746;
+  --text-muted: #70757a;
+  --accent: #0b57d0;
+  --accent-hover: #0842a0;
+  --accent-soft: #d3e3fd;
+  --unread-dot: #0b57d0;
+}
+
+body.skin-modern .mail-header {
+  border-bottom: none;
+  padding: 0 18px;
+}
+
+body.skin-modern .header-search input {
+  background: #eaf1fb;
+  border-radius: 24px;
+  height: 38px;
+  padding-left: 38px;
+}
+body.skin-modern .header-search input:focus {
+  background: #fff;
+  border-color: transparent;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.2);
+}
+
+body.skin-modern .brand-mark {
+  background: #ea4335;
+  color: #fff;
+  border-radius: 8px;
+}
+
+body.skin-modern .mail-sidebar {
+  border-right: none;
+  padding: 8px 12px 12px;
+}
+
+body.skin-modern .compose-btn {
+  background: #c2e7ff;
+  color: #001d35;
+  border-radius: 14px;
+  height: 44px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+body.skin-modern .compose-btn:hover {
+  background: #b0defc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+body.skin-modern .receive-btn {
+  height: 44px;
+  border-radius: 14px;
+  border-color: transparent;
+  background: #e9eef6;
+}
+
+body.skin-modern .folder-item {
+  border-radius: 20px;
+  height: 34px;
+  padding: 0 14px;
+}
+
+body.skin-modern .mail-list-pane {
+  border-radius: 16px 0 0 0;
+  border-top: 1px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+body.skin-modern .mail-reading-pane {
+  border-top: 1px solid var(--border-color);
+}
+
+body.skin-modern .email-row.unread {
+  background: #ffffff;
+}
+body.skin-modern .email-row:not(.unread):not(.selected) {
+  background: #f8fafe;
+}
+
+body.skin-modern .reading-subject {
+  font-size: 21px;
+  font-weight: 500;
+}
+
+body.skin-modern .btn-accept {
+  border-radius: 20px;
+  padding: 0 22px;
+}
+body.skin-modern .btn-secondary-outline {
+  border-radius: 20px;
+}

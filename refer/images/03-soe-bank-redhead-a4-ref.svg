@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" font-family="SimSun, Songti SC, Microsoft YaHei, serif">
+  <rect width="1120" height="820" fill="#4b5563"/>
+  <rect x="200" y="28" width="720" height="764" fill="#ffffff"/>
+
+  <!-- Watermark -->
+  <text x="560" y="420" fill="#b91c1c" opacity="0.065" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="700" text-anchor="middle" transform="rotate(-22 560 420)">版式参考 · 模拟示例文件 · 非真实公文</text>
+
+  <!-- Red-head double border -->
+  <text x="560" y="106" fill="#b91c1c" font-size="27" font-weight="700" text-anchor="middle" letter-spacing="4">中澜金控集团人力资源部</text>
+  <text x="560" y="134" fill="#374151" font-family="Consolas, monospace" font-size="12" text-anchor="middle">澜人录字〔2026〕0328 号  ｜  适用：国企 / 银行总行 / 考研调档 / 考公拟录用</text>
+  <line x1="258" y1="150" x2="862" y2="150" stroke="#b91c1c" stroke-width="3"/>
+  <line x1="258" y1="156" x2="862" y2="156" stroke="#b91c1c" stroke-width="1"/>
+
+  <text x="560" y="206" fill="#111827" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="2">关于拟录用林致远同志的正式通知</text>
+  <text x="258" y="250" fill="#111827" font-size="15" font-weight="700">林致远 同学：</text>
+  <text x="290" y="282" fill="#1f2937" font-size="14">经笔试、面试及综合素质考核，并经研究决定，拟录用你为本单位正式编制</text>
+  <text x="258" y="308" fill="#1f2937" font-size="14">员工。现将体检、政治审查、档案转递及报到有关事项通知如下：</text>
+
+  <!-- Table -->
+  <rect x="258" y="330" width="604" height="72" fill="none" stroke="#9ca3af"/>
+  <rect x="258" y="330" width="112" height="72" fill="#f3f4f6"/>
+  <rect x="556" y="330" width="112" height="72" fill="#f3f4f6"/>
+  <line x1="258" y1="366" x2="862" y2="366" stroke="#9ca3af"/>
+  <line x1="370" y1="330" x2="370" y2="402" stroke="#9ca3af"/>
+  <line x1="556" y1="330" x2="556" y2="402" stroke="#9ca3af"/>
+  <line x1="668" y1="330" x2="668" y2="402" stroke="#9ca3af"/>
+  <text x="272" y="353" fill="#111827" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600">拟录用部门</text>
+  <text x="382" y="353" fill="#1f2937" font-family="Microsoft YaHei, sans-serif" font-size="12.5">总行金融科技中心</text>
+  <text x="570" y="353" fill="#111827" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600">岗位名称</text>
+  <text x="680" y="353" fill="#1f2937" font-family="Microsoft YaHei, sans-serif" font-size="12.5">管理培训生（科技）</text>
+  <text x="272" y="389" fill="#111827" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600">编制类型</text>
+  <text x="382" y="389" fill="#1f2937" font-family="Microsoft YaHei, sans-serif" font-size="12.5">正式编制（试用期 6 月）</text>
+  <text x="570" y="389" fill="#111827" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600">工作地点</text>
+  <text x="680" y="389" fill="#1f2937" font-family="Microsoft YaHei, sans-serif" font-size="12.5">北京市西城区金融大街</text>
+
+  <text x="258" y="440" fill="#111827" font-size="14.5" font-weight="700">一、体检要求</text>
+  <text x="286" y="468" fill="#1f2937" font-size="13.5">参照《公务员录用体检通用标准（试行）》，于规定日期前赴指定三甲医院完成</text>
+  <text x="286" y="492" fill="#1f2937" font-size="13.5">体检并邮寄报告原件。</text>
+
+  <text x="258" y="528" fill="#111827" font-size="14.5" font-weight="700">二、政审与档案核查（三龄两历一身份）</text>
+  <text x="286" y="556" fill="#1f2937" font-size="13.5">应届生须由所在学院党组织签署《现实表现鉴定表》并加盖公章；人事档案须</text>
+  <text x="286" y="580" fill="#1f2937" font-size="13.5">通过机要或邮政 EMS 公对公寄达，严禁个人自带。</text>
+
+  <text x="258" y="616" fill="#111827" font-size="14.5" font-weight="700">三、落户与回复确认</text>
+  <text x="286" y="644" fill="#1f2937" font-size="13.5">请于 3 个工作日内按固定主题“姓名+学校+确认接受录用”回复原邮件。</text>
+
+  <!-- Signature & Mock Seal -->
+  <g transform="translate(744,688) rotate(-12)">
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="7,4" opacity="0.72"/>
+    <text x="0" y="-14" fill="#b91c1c" font-family="Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" opacity="0.8">★</text>
+    <text x="0" y="6" fill="#b91c1c" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="700" text-anchor="middle" opacity="0.8">示例参考专用</text>
+    <text x="0" y="24" fill="#b91c1c" font-family="Microsoft YaHei, sans-serif" font-size="10" font-weight="700" text-anchor="middle" opacity="0.8">模拟示例章</text>
+  </g>
+  <text x="744" y="694" fill="#111827" font-size="14.5" text-anchor="middle">中澜金控集团人力资源部</text>
+  <text x="744" y="720" fill="#111827" font-size="14" text-anchor="middle">二〇二六年十二月二十八日</text>
+
+  <line x1="258" y1="752" x2="862" y2="752" stroke="#e5e7eb"/>
+  <text x="258" y="772" fill="#6b7280" font-family="Microsoft YaHei, sans-serif" font-size="10.5">refer/images/03-soe-bank-redhead-a4-ref.svg</text>
+  <text x="862" y="772" fill="#6b7280" font-family="Microsoft YaHei, sans-serif" font-size="10.5" text-anchor="end">红头公文体版式参考 · 仅供排版设计借鉴</text>
+</svg>

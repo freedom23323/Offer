@@ -1,0 +1,441 @@
+/* Built-in High-Fidelity A4 PDF Attachment Viewer */
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #525659;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.16s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pdf-toolbar {
+  height: 52px;
+  background: #323639;
+  color: #f1f3f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.pdf-toolbar-left, .pdf-toolbar-center, .pdf-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  color: #e8eaed;
+  font-size: 18px;
+}
+.pdf-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pdf-file-badge {
+  background: #d93025;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+}
+
+.pdf-file-name {
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-page-indicator, .pdf-zoom-label {
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  color: #e8eaed;
+  min-width: 44px;
+  text-align: center;
+}
+
+.pdf-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 4px;
+}
+
+.pdf-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pdf-action-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pdf-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 26px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transform-origin: top center;
+  transition: transform 0.15s ease;
+}
+
+/* Crisp A4 Sheet */
+.a4-sheet {
+  width: 794px;
+  min-height: 1123px;
+  background: #ffffff;
+  color: #1f2937;
+  padding: 58px 64px 52px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Low-interference diagonal watermark (immersive state) */
+.a4-watermark {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  transform: rotate(-28deg);
+  align-items: center;
+  justify-items: center;
+}
+.a4-watermark span {
+  font-size: 13px;
+  color: rgba(15, 23, 42, 0.055);
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  user-select: none;
+}
+
+.a4-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header variants */
+.a4-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #1e3a8a;
+  margin-bottom: 28px;
+}
+
+.a4-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.a4-logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a4-company-zh {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.a4-company-en {
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 0.4px;
+}
+.a4-header-right {
+  text-align: right;
+  font-size: 11px;
+  color: #64748b;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+/* Red-head Official Document Header */
+.a4-redhead {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2.5px solid #b91c1c;
+  margin-bottom: 26px;
+  position: relative;
+}
+.a4-redhead::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  border-bottom: 1px solid #b91c1c;
+}
+.a4-redhead-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #b91c1c;
+  letter-spacing: 4px;
+}
+.a4-redhead-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #374151;
+  font-family: var(--font-mono);
+}
+
+.a4-doc-title {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0f172a;
+  margin: 6px 0 6px;
+}
+.a4-doc-subtitle {
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+.a4-salutation {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.a4-paragraph {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #1f2937;
+  margin-bottom: 14px;
+  text-align: justify;
+}
+
+.a4-section-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 20px 0 10px;
+  padding-left: 9px;
+  border-left: 3px solid #1e3a8a;
+}
+
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  margin-bottom: 10px;
+}
+.a4-table th, .a4-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+.a4-table th {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  width: 136px;
+}
+.a4-table td {
+  color: #0f172a;
+}
+.a4-table tr.total-row th, .a4-table tr.total-row td {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+.a4-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.a4-notes {
+  margin-top: 8px;
+  font-size: 12.2px;
+  line-height: 1.75;
+  color: #475569;
+  padding-left: 18px;
+}
+.a4-notes li {
+  margin-bottom: 5px;
+}
+
+/* Signature & Stylized Mock Seal (explicitly non-official) */
+.a4-sign-row {
+  margin-top: auto;
+  padding-top: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+}
+
+.a4-sign-block {
+  font-size: 12.8px;
+  line-height: 1.8;
+  color: #1f2937;
+}
+.a4-sign-line {
+  width: 210px;
+  border-bottom: 1px solid #334155;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+.a4-seal-wrap {
+  position: relative;
+  text-align: right;
+  min-width: 220px;
+}
+
+/* Explicitly stylized circular demo seal — NOT a legal/official corporate seal */
+.mock-seal {
+  position: absolute;
+  right: 12px;
+  top: -36px;
+  width: 124px;
+  height: 124px;
+  border: 2.5px dashed rgba(200, 38, 38, 0.72);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(200, 38, 38, 0.78);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  padding: 10px;
+  text-align: center;
+}
+.mock-seal-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(200, 38, 38, 0.45);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.mock-seal-org {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 82px;
+}
+.mock-seal-star {
+  font-size: 13px;
+  line-height: 1;
+}
+.mock-seal-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  border-top: 1px solid rgba(200, 38, 38, 0.45);
+  padding-top: 2px;
+  margin-top: 2px;
+}
+
+.a4-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.pdf-compliance-bar {
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+@media (max-width: 840px) {
+  .a4-sheet {
+    width: calc(100vw - 24px);
+    min-height: auto;
+    padding: 28px 22px 24px;
+  }
+  .pdf-file-name {
+    max-width: 120px;
+  }
+  .a4-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .a4-header-right {
+    text-align: left;
+  }
+  .a4-table th {
+    width: 98px;
+  }
+  .mock-seal {
+    width: 96px;
+    height: 96px;
+    right: -4px;
+    top: -22px;
+  }
+}

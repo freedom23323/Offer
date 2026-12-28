@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+  <rect width="1120" height="820" fill="#e9edf3"/>
+  <rect x="32" y="32" width="1056" height="756" rx="8" fill="#ffffff" stroke="#d5dbe6"/>
+  <rect x="32" y="32" width="1056" height="36" rx="8" fill="#1f2937"/>
+  <rect x="32" y="54" width="1056" height="14" fill="#1f2937"/>
+  <text x="54" y="55" fill="#e5e7eb" font-size="12.5" font-weight="600">版式参考 02 · 国内互联网大厂（正文克制 + 历史流程链 + 右侧 A4 薪酬附件）</text>
+  <text x="1064" y="55" fill="#9ca3af" font-size="11.5" text-anchor="end">脱敏原创版式参考 · 非真实录用凭证</text>
+
+  <!-- Left Mail Pane -->
+  <line x1="600" y1="68" x2="600" y2="788" stroke="#e5e7eb"/>
+  <text x="64" y="110" fill="#111827" font-size="19" font-weight="700">【录用通知书】林致远 - 后端架构工程师（上海）</text>
+  <rect x="64" y="128" width="504" height="58" rx="5" fill="#f8fafd" stroke="#e5ebf3"/>
+  <text x="80" y="152" fill="#101828" font-size="13" font-weight="700">星图智联招聘组</text>
+  <text x="176" y="152" fill="#64748b" font-size="12">&lt;hr@starmap-tech.example&gt;</text>
+  <rect x="348" y="138" width="84" height="18" rx="4" fill="#ecfdf3"/>
+  <text x="390" y="151" fill="#067647" font-size="10.5" text-anchor="middle">发件方已验证</text>
+  <text x="80" y="174" fill="#64748b" font-size="11.5">收件人：zhiyuan.lin@foxmail.com  ｜  2026-12-28 19:08:42</text>
+
+  <text x="64" y="218" fill="#344054" font-size="13.5">尊敬的林致远同学：</text>
+  <text x="64" y="248" fill="#344054" font-size="13.5">您好！经过专业面试及录用委员会综合评估，我们非常高兴地正式</text>
+  <text x="64" y="272" fill="#344054" font-size="13.5">通知您，您已通过全部考核流程，获得录用资格。</text>
+
+  <rect x="64" y="294" width="504" height="120" rx="3" fill="#f9fafb"/>
+  <rect x="64" y="294" width="4" height="120" fill="#1664ff"/>
+  <text x="84" y="322" fill="#334155" font-size="13"><tspan font-weight="700">签约主体：</tspan>星图智联科技有限公司</text>
+  <text x="84" y="348" fill="#334155" font-size="13"><tspan font-weight="700">部门 / 职位：</tspan>云原生基础架构部 · 后端研发工程师（P6）</text>
+  <text x="84" y="374" fill="#334155" font-size="13"><tspan font-weight="700">工作地点：</tspan>上海市徐汇区星图科技园 B 座</text>
+  <text x="84" y="400" fill="#334155" font-size="13"><tspan font-weight="700">预计报到：</tspan>2027 年 3 月 1 日</text>
+
+  <rect x="64" y="432" width="504" height="54" rx="5" fill="#f8fafc" stroke="#d0d5dd"/>
+  <text x="80" y="456" fill="#334155" font-size="12.5">请于 <tspan font-weight="700">2027 年 1 月 4 日 18:00 前</tspan> 回复确认接受；完整薪酬包、</text>
+  <text x="80" y="476" fill="#334155" font-size="12.5">RSU 归属期及背调说明请查阅右侧附件 PDF。</text>
+
+  <text x="64" y="514" fill="#667085" font-size="11.5">常见流程：OC（意向沟通）→ HC 审批 → Offer Letter → 第三方背调 → 三方/入职</text>
+
+  <line x1="64" y1="548" x2="568" y2="548" stroke="#e5e7eb"/>
+  <text x="64" y="574" fill="#475467" font-size="12" font-weight="700">历史流程邮件链（真实感核心铺垫）</text>
+  <rect x="64" y="586" width="504" height="36" rx="4" fill="#fafbfc" stroke="#eaecf0"/>
+  <text x="80" y="609" fill="#334155" font-size="12">[OC 沟通] 薪酬定级与审批推进中</text>
+  <text x="552" y="609" fill="#94a3b8" font-size="11" text-anchor="end">4 天前</text>
+  <rect x="64" y="629" width="504" height="36" rx="4" fill="#fafbfc" stroke="#eaecf0"/>
+  <text x="80" y="652" fill="#334155" font-size="12">[HR 终面] 综合面试邀请（视频会议）</text>
+  <text x="552" y="652" fill="#94a3b8" font-size="11" text-anchor="end">7 天前</text>
+  <rect x="64" y="672" width="504" height="36" rx="4" fill="#fafbfc" stroke="#eaecf0"/>
+  <text x="80" y="695" fill="#334155" font-size="12">[二面] 业务负责人系统设计面邀约</text>
+  <text x="552" y="695" fill="#94a3b8" font-size="11" text-anchor="end">11 天前</text>
+  <rect x="64" y="715" width="504" height="36" rx="4" fill="#fafbfc" stroke="#eaecf0"/>
+  <text x="80" y="738" fill="#334155" font-size="12">[一面] 专业技术面试邀请</text>
+  <text x="552" y="738" fill="#94a3b8" font-size="11" text-anchor="end">16 天前</text>
+
+  <!-- Right PDF Preview Pane -->
+  <rect x="601" y="68" width="487" height="720" fill="#525659"/>
+  <rect x="628" y="92" width="432" height="32" rx="4" fill="#323639"/>
+  <text x="644" y="112" fill="#e8eaed" font-size="11.5">【录用通知书】_林致远.pdf</text>
+  <text x="1044" y="112" fill="#9aa0a6" font-size="11" text-anchor="end">1 / 2 · 100%</text>
+
+  <rect x="628" y="124" width="432" height="632" fill="#ffffff"/>
+  <text x="660" y="168" fill="#0f172a" font-size="17" font-weight="700">星图智联 StarMap Tech</text>
+  <text x="660" y="186" fill="#64748b" font-size="10" letter-spacing="0.8">OFFICIAL OFFER OF EMPLOYMENT</text>
+  <text x="1028" y="166" fill="#64748b" font-size="10" text-anchor="end" font-family="Consolas, monospace">REF: HR-2026-49182</text>
+  <text x="1028" y="182" fill="#94a3b8" font-size="9.5" text-anchor="end" font-family="Consolas, monospace">CONFIDENTIAL</text>
+  <line x1="660" y1="202" x2="1028" y2="202" stroke="#1664ff" stroke-width="2.5"/>
+
+  <text x="844" y="240" fill="#0f172a" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="3">录 用 通 知 书</text>
+
+  <!-- Table 1 -->
+  <rect x="660" y="264" width="368" height="108" fill="none" stroke="#cbd5e1"/>
+  <rect x="660" y="264" width="84" height="108" fill="#f1f5f9"/>
+  <rect x="844" y="264" width="84" height="108" fill="#f1f5f9"/>
+  <line x1="660" y1="300" x2="1028" y2="300" stroke="#cbd5e1"/>
+  <line x1="660" y1="336" x2="1028" y2="336" stroke="#cbd5e1"/>
+  <line x1="744" y1="264" x2="744" y2="372" stroke="#cbd5e1"/>
+  <line x1="844" y1="264" x2="844" y2="372" stroke="#cbd5e1"/>
+  <line x1="928" y1="264" x2="928" y2="372" stroke="#cbd5e1"/>
+  <text x="672" y="287" fill="#334155" font-size="11.5" font-weight="600">候选人</text>
+  <text x="756" y="287" fill="#0f172a" font-size="11.5">林致远</text>
+  <text x="856" y="287" fill="#334155" font-size="11.5" font-weight="600">职级序列</text>
+  <text x="940" y="287" fill="#0f172a" font-size="11.5">P6 / 正式</text>
+  <text x="672" y="323" fill="#334155" font-size="11.5" font-weight="600">录用部门</text>
+  <text x="756" y="323" fill="#0f172a" font-size="11.5">基础架构部</text>
+  <text x="856" y="323" fill="#334155" font-size="11.5" font-weight="600">工作地点</text>
+  <text x="940" y="323" fill="#0f172a" font-size="11.5">上海</text>
+  <text x="672" y="359" fill="#334155" font-size="11.5" font-weight="600">试用期限</text>
+  <text x="756" y="359" fill="#0f172a" font-size="11.5">6 个月</text>
+  <text x="856" y="359" fill="#334155" font-size="11.5" font-weight="600">预计入职</text>
+  <text x="940" y="359" fill="#0f172a" font-size="11.5">2027-03-01</text>
+
+  <!-- Table 2 -->
+  <rect x="660" y="392" width="368" height="184" fill="none" stroke="#cbd5e1"/>
+  <rect x="660" y="392" width="102" height="184" fill="#f1f5f9"/>
+  <rect x="660" y="502" width="368" height="36" fill="#eef4ff"/>
+  <line x1="660" y1="428" x2="1028" y2="428" stroke="#cbd5e1"/>
+  <line x1="660" y1="464" x2="1028" y2="464" stroke="#cbd5e1"/>
+  <line x1="660" y1="502" x2="1028" y2="502" stroke="#cbd5e1"/>
+  <line x1="660" y1="538" x2="1028" y2="538" stroke="#cbd5e1"/>
+  <line x1="762" y1="392" x2="762" y2="576" stroke="#cbd5e1"/>
+  <text x="672" y="415" fill="#334155" font-size="11.5" font-weight="600">月度 Base</text>
+  <text x="776" y="415" fill="#0f172a" font-size="11.5">¥ 32,000 / 月 × 16 薪</text>
+  <text x="672" y="451" fill="#334155" font-size="11.5" font-weight="600">签约奖金</text>
+  <text x="776" y="451" fill="#0f172a" font-size="11.5">¥ 30,000（留任 12 个月条款）</text>
+  <text x="672" y="487" fill="#334155" font-size="11.5" font-weight="600">RSU / 期权</text>
+  <text x="776" y="487" fill="#0f172a" font-size="11.5">¥ 80,000 / 年（4 年分期归属）</text>
+  <text x="672" y="525" fill="#1e3a8a" font-size="11.5" font-weight="700">年度总包参考</text>
+  <text x="776" y="525" fill="#1e3a8a" font-size="12" font-weight="700">约 ¥ 667,000 / 年（税前）</text>
+  <text x="672" y="561" fill="#334155" font-size="11.5" font-weight="600">综合福利</text>
+  <text x="776" y="561" fill="#0f172a" font-size="11">六险二金(12%)、房补、免费三餐、体检</text>
+
+  <!-- Demo Seal -->
+  <g transform="translate(950,656) rotate(-14)">
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#c82626" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.72"/>
+    <text x="0" y="-12" fill="#c82626" font-size="13" text-anchor="middle" opacity="0.78">★</text>
+    <text x="0" y="6" fill="#c82626" font-size="10.5" font-weight="700" text-anchor="middle" opacity="0.78">星图智联示例</text>
+    <text x="0" y="22" fill="#c82626" font-size="9.5" font-weight="700" text-anchor="middle" opacity="0.78">模拟示例章</text>
+  </g>
+  <text x="660" y="622" fill="#64748b" font-size="10.5">• 本文件含保密薪酬条款，请勿向外传播。</text>
+  <text x="660" y="642" fill="#64748b" font-size="10.5">• 正式生效以背调与入职体检合格为前提。</text>
+  <line x1="660" y1="720" x2="1028" y2="720" stroke="#e5e7eb"/>
+  <text x="660" y="738" fill="#94a3b8" font-size="10">refer/images/02-internet-bigtech-offer-ref.svg</text>
+  <text x="1028" y="738" fill="#94a3b8" font-size="10" text-anchor="end">第 1 页 / 共 2 页</text>
+</svg>

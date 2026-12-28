@@ -1,0 +1,9 @@
+# Local editor / vault state
+.obsidian/
+
+# Private external reference screenshots (do not publish to public repo)
+ref/
+
+# OS metadata
+.DS_Store
+Thumbs.db

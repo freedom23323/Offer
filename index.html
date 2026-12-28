@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>收件箱 - 邮件</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/skin-domestic.css" />
+  <link rel="stylesheet" href="css/skin-modern.css" />
+  <link rel="stylesheet" href="css/pdf-viewer.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+</head>
+<body class="skin-domestic">
+  <!-- Main Mail Application Shell -->
+  <div id="app" class="mail-app">
+    <!-- Top Header Bar -->
+    <header class="mail-header">
+      <div class="header-left">
+        <button id="btnMobileMenu" class="icon-btn mobile-only" title="菜单" aria-label="菜单">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-logo" id="brandLogo">
+          <span class="brand-mark" id="brandMark"></span>
+          <span class="brand-text" id="brandText">星邮 Mail</span>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索邮件、发件人或附件…" autocomplete="off" />
+        <button id="btnClearSearch" class="search-clear hidden" title="清除搜索">×</button>
+      </div>
+
+      <div class="header-right">
+        <button id="btnAutoDrop" class="header-tool-btn" title="自动连续投递：像秋招旺季一样定时随机来新 Offer">
+          <span class="auto-dot" id="autoDropDot"></span>
+          <span class="hide-sm">自动发信</span>
+        </button>
+        <button id="btnPrivacy" class="header-tool-btn" title="隐私模式：隐藏姓名/邮箱/薪资（便于截图录屏）">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="hide-sm">隐私</span>
+        </button>
+        <button id="btnLockScreen" class="header-tool-btn" title="进入手机锁屏来信模式">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span class="hide-sm">锁屏</span>
+        </button>
+        <button id="btnSound" class="header-tool-btn" title="切换新邮件提示音">
+          <svg id="soundIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <div class="avatar-wrap">
+          <button id="btnAvatar" class="avatar-btn" title="账号与设置">林</button>
+          <div id="avatarMenu" class="dropdown-menu hidden">
+            <div class="menu-profile">
+              <div class="menu-avatar" id="menuAvatar">林</div>
+              <div class="menu-profile-info">
+                <div class="menu-name-row">
+                  <span class="menu-name" id="menuName">林致远</span>
+                  <button id="btnEditProfile" class="menu-edit-btn" type="button" title="修改姓名与邮箱">改名</button>
+                </div>
+                <div class="menu-email" id="menuEmail">zhiyuan.lin@foxmail.com</div>
+              </div>
+            </div>
+            <div id="inlineProfileEditor" class="inline-profile-editor hidden">
+              <input id="quickEditName" type="text" placeholder="输入你的姓名/昵称" maxlength="24" />
+              <input id="quickEditEmail" type="text" placeholder="输入展示用邮箱" maxlength="64" />
+              <div class="ipe-actions">
+                <button id="btnSaveQuickProfile" type="button" class="ipe-save">保存并生效</button>
+                <button id="btnCancelQuickProfile" type="button" class="ipe-cancel">取消</button>
+              </div>
+            </div>
+            <div class="menu-divider"></div>
+            <button class="menu-item" id="menuOpenConsole">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>定制收件箱 / 平行宇宙</span>
+              <kbd>Ctrl+K</kbd>
+            </button>
+            <button class="menu-item" id="menuBlindBox">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>盲盒开一封随机惊喜</span>
+            </button>
+            <button class="menu-item" id="menuAutoDrop">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              <span id="menuAutoDropLabel">开启自动连续投递</span>
+            </button>
+            <button class="menu-item" id="menuToggleSkin">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              <span id="skinMenuLabel">切换为现代国际邮箱风</span>
+            </button>
+            <button class="menu-item" id="menuOpenShare">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span>生成纪念分享卡片</span>
+            </button>
+            <div class="menu-divider"></div>
+            <button class="menu-item menu-danger" id="menuResetDemo">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>重置默认演示收件箱</span>
+            </button>
+            <div class="menu-footnote">模拟演示 · 仅供目标激励与创意体验</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-pane Body -->
+    <div class="mail-body">
+      <!-- Left Sidebar Navigation -->
+      <aside id="sidebar" class="mail-sidebar">
+        <div class="sidebar-actions">
+          <button id="btnCompose" class="compose-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>写邮件</span>
+          </button>
+          <button id="btnReceive" class="receive-btn" title="检查新邮件">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>收信</span>
+          </button>
+        </div>
+
+        <nav class="folder-list" id="folderList"></nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="label-section">
+          <div class="section-title">分类标签</div>
+          <div id="labelList" class="label-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="storage-info">
+            <div class="storage-bar"><div class="storage-fill" style="width: 18%;"></div></div>
+            <div class="storage-text">已用 3.6 GB / 20 GB</div>
+          </div>
+          <div class="compliance-micro">
+            <span>模拟体验</span> · <button id="btnFooterConsole" class="link-micro">自定义场景</button>
+          </div>
+        </div>
+      </aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- Center Email List Pane -->
+      <section id="listPane" class="mail-list-pane">
+        <div class="list-toolbar">
+          <div class="list-toolbar-left">
+            <input type="checkbox" id="selectAllCheckbox" class="mail-checkbox" title="全选" />
+            <span id="currentFolderTitle" class="folder-title">收件箱</span>
+            <span id="listStatusText" class="list-status-text"></span>
+          </div>
+          <div class="list-toolbar-right">
+            <button id="btnFilterUnread" class="toolbar-chip" title="只看未读">未读</button>
+            <button id="btnRefreshList" class="icon-btn-sm" title="刷新收件箱">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="arrivalProgressBar" class="arrival-progress hidden"></div>
+        <div id="emailList" class="email-list"></div>
+      </section>
+
+      <!-- Right Reading Pane -->
+      <main id="readingPane" class="mail-reading-pane">
+        <div id="readingContent" class="reading-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Incoming Email Notification Toast (Desktop / Mobile banner) -->
+  <div id="mailNotification" class="mail-notification hidden" role="status" aria-live="polite">
+    <div class="notif-icon" id="notifIcon"></div>
+    <div class="notif-body">
+      <div class="notif-top">
+        <span class="notif-app" id="notifApp">新邮件到达</span>
+        <span class="notif-time">刚刚</span>
+      </div>
+      <div class="notif-sender" id="notifSender"></div>
+      <div class="notif-subject" id="notifSubject"></div>
+    </div>
+    <button id="btnNotifClose" class="notif-close" aria-label="关闭通知">×</button>
+  </div>
+
+  <!-- Small Neutral Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Built-in A4 PDF Attachment Viewer Modal -->
+  <div id="pdfModal" class="pdf-modal hidden" role="dialog" aria-modal="true" aria-label="附件预览">
+    <div class="pdf-toolbar">
+      <div class="pdf-toolbar-left">
+        <button id="btnPdfClose" class="pdf-tool-btn" title="关闭预览">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="pdf-file-badge">PDF</span>
+        <span id="pdfFileName" class="pdf-file-name">录用通知书.pdf</span>
+      </div>
+      <div class="pdf-toolbar-center">
+        <button id="btnPdfPrev" class="pdf-tool-btn" title="上一页">‹</button>
+        <span class="pdf-page-indicator"><span id="pdfPageNum">1</span> / <span id="pdfPageTotal">2</span></span>
+        <button id="btnPdfNext" class="pdf-tool-btn" title="下一页">›</button>
+        <span class="pdf-sep"></span>
+        <button id="btnPdfZoomOut" class="pdf-tool-btn" title="缩小">−</button>
+        <span id="pdfZoomLabel" class="pdf-zoom-label">100%</span>
+        <button id="btnPdfZoomIn" class="pdf-tool-btn" title="放大">+</button>
+      </div>
+      <div class="pdf-toolbar-right">
+        <button id="btnPdfShare" class="pdf-action-btn" title="生成含防伪标识的纪念分享图">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>纪念卡</span>
+        </button>
+      </div>
+    </div>
+    <div id="pdfViewport" class="pdf-viewport">
+      <div id="pdfPages" class="pdf-pages"></div>
+      <div class="pdf-compliance-bar">本文件为模拟体验预览，仅供个人目标激励与创意娱乐，不具法律效力（不支持导出无水印原件）</div>
+    </div>
+  </div>
+
+  <!-- Reply / Compose Modal -->
+  <div id="replyModal" class="modal-backdrop hidden">
+    <div class="composer-dialog">
+      <div class="composer-header">
+        <span id="composerTitle">回复邮件</span>
+        <button id="btnComposerClose" class="icon-btn-sm">×</button>
+      </div>
+      <div class="composer-meta">
+        <div class="composer-field">
+          <span class="composer-label">收件人</span>
+          <input id="composerTo" type="text" />
+        </div>
+        <div class="composer-field">
+          <span class="composer-label">主题</span>
+          <input id="composerSubject" type="text" />
+        </div>
+      </div>
+      <div class="composer-quick-pills" id="composerQuickPills"></div>
+      <textarea id="composerBody" class="composer-textarea" placeholder="请输入回复内容…"></textarea>
+      <div class="composer-footer">
+        <button id="btnComposerSend" class="primary-btn">发送</button>
+        <button id="btnComposerCancel" class="ghost-btn">取消</button>
+        <span class="composer-hint" id="composerHint"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Customizer Console ("Parallel Universe Console") -->
+  <div id="consoleModal" class="modal-backdrop console-backdrop hidden">
+    <div class="console-dialog">
+      <div class="console-header">
+        <div class="console-title-wrap">
+          <div class="console-badge">平行宇宙控制台</div>
+          <h2>定制你的收件箱与抵达瞬间</h2>
+        </div>
+        <button id="btnConsoleClose" class="console-close">×</button>
+      </div>
+
+      <div class="console-tabs">
+        <button class="console-tab active" data-tab="generate">生成来信</button>
+        <button class="console-tab" data-tab="brands">我的厂牌库</button>
+        <button class="console-tab" data-tab="experience">皮肤与盲盒</button>
+        <button class="console-tab" data-tab="profile">个人设置</button>
+      </div>
+
+      <div class="console-body">
+        <!-- Tab 1: Generate Offer / Admission -->
+        <div id="tabGenerate" class="console-pane">
+          <div class="track-pills" id="trackPills">
+            <button class="track-pill active" data-track="offer">职场 Offer</button>
+            <button class="track-pill" data-track="postgrad">考研拟录取</button>
+            <button class="track-pill" data-track="study">留学 Admit</button>
+            <button class="track-pill" data-track="civil">考公拟录用</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="form-field">
+              <span>选择厂牌 / 院校 / 机构</span>
+              <select id="cfgBrand"></select>
+            </label>
+            <label class="form-field">
+              <span>你的姓名 / 称呼</span>
+              <input id="cfgName" type="text" placeholder="例如：林致远" />
+            </label>
+            <label class="form-field">
+              <span>收件邮箱（展示用）</span>
+              <input id="cfgEmail" type="text" placeholder="例如：name@qq.com" />
+            </label>
+            <label class="form-field">
+              <span id="lblRole">录用岗位 / 方向</span>
+              <input id="cfgRole" type="text" placeholder="例如：资深产品经理 / 后端研发工程师" />
+            </label>
+            <label class="form-field">
+              <span id="lblDept">部门 / 学院 / 招录机关</span>
+              <input id="cfgDept" type="text" placeholder="例如：AI 体验产品部" />
+            </label>
+            <label class="form-field">
+              <span id="lblCity">工作城市 / 地点</span>
+              <input id="cfgCity" type="text" placeholder="例如：上海 / 北京 / 深圳" />
+            </label>
+            <label class="form-field">
+              <span id="lblRank">职级 / 层次 / 类别</span>
+              <input id="cfgRank" type="text" placeholder="例如：P7 / 高级工程师 / 全日制" />
+            </label>
+            <label class="form-field">
+              <span id="lblStartDate">预计入职 / 报到日期</span>
+              <input id="cfgStartDate" type="text" placeholder="例如：2027 年 3 月 1 日" />
+            </label>
+          </div>
+
+          <!-- Dynamic Compensation / Scholarship / Score Section -->
+          <div id="compSection" class="console-section">
+            <div class="section-row">
+              <span class="section-heading" id="compHeading">薪酬包裹设置</span>
+              <div class="preset-chips" id="tierPresets">
+                <button type="button" class="tier-chip" data-tier="solid">稳健档</button>
+                <button type="button" class="tier-chip active" data-tier="ideal">理想档</button>
+                <button type="button" class="tier-chip" data-tier="ssp">SSP 梦中情包</button>
+              </div>
+            </div>
+            <div class="form-grid form-grid-4" id="compFields"></div>
+          </div>
+
+          <div class="console-section">
+            <div class="section-row">
+              <span class="section-heading">沉浸感调优</span>
+            </div>
+            <div class="toggle-grid">
+              <label class="switch-row">
+                <input id="cfgIncludeHistory" type="checkbox" checked />
+                <span>附带完整历史流程邮件链（笔试 / 面试 / 复试）</span>
+              </label>
+              <label class="switch-row">
+                <input id="cfgIncludeRejection" type="checkbox" checked />
+                <span>混入 1 封其他匿名机构的感谢信（反差更真实）</span>
+              </label>
+              <label class="switch-row">
+                <input id="cfgHideCompInBody" type="checkbox" checked />
+                <span>正文隐藏具体薪资/奖学金（点开 PDF 附件才揭晓）</span>
+              </label>
+            </div>
+            <div class="delay-row">
+              <span>抵达延迟：</span>
+              <div class="delay-chips" id="delayChips">
+                <button type="button" class="delay-chip" data-delay="0">立即</button>
+                <button type="button" class="delay-chip active" data-delay="3">3 秒后叮咚</button>
+                <button type="button" class="delay-chip" data-delay="6">6 秒后叮咚</button>
+                <button type="button" class="delay-chip" data-delay="lock">进入锁屏等待</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compliance-notice">
+            使用须知：本工具全部数据仅保存在本地浏览器，用于求职与上岸心理激励及创意娱乐，严禁用于任何欺诈或冒充真实录用凭证。
+          </div>
+
+          <div class="console-footer">
+            <button id="btnTriggerRandom" class="ghost-btn-dark">手气不错 · 随机盲盒</button>
+            <button id="btnGenerateSend" class="console-primary-btn">寄出这封信，回到收件箱</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Custom Brand Manager -->
+        <div id="tabBrands" class="console-pane hidden">
+          <div class="brand-form-card">
+            <div class="section-heading">添加自定义厂牌 / 院校 / 机关（仅保存本地）</div>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>所属赛道</span>
+                <select id="newBrandTrack">
+                  <option value="offer">职场 Offer</option>
+                  <option value="postgrad">考研拟录取</option>
+                  <option value="study">留学 Admit</option>
+                  <option value="civil">考公拟录用</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>展示名称</span>
+                <input id="newBrandName" type="text" placeholder="如：星河人工智能 / 某梦校" />
+              </label>
+              <label class="form-field">
+                <span>英文名 / 缩写（可选）</span>
+                <input id="newBrandEn" type="text" placeholder="如：Nebula AI" />
+              </label>
+              <label class="form-field">
+                <span>发件域名（展示用）</span>
+                <input id="newBrandDomain" type="text" placeholder="如：nebula-ai.example" />
+              </label>
+              <label class="form-field">
+                <span>品牌主色</span>
+                <input id="newBrandColor" type="color" value="#1e5eff" />
+              </label>
+              <label class="form-field">
+                <span>默认城市</span>
+                <input id="newBrandCity" type="text" placeholder="如：杭州" />
+              </label>
+              <label class="form-field form-span-2">
+                <span>默认部门 / 学院</span>
+                <input id="newBrandDept" type="text" placeholder="如：基础模型研发中心" />
+              </label>
+            </div>
+            <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+              <button id="btnAddBrand" class="console-primary-btn">添加到厂牌库</button>
+            </div>
+          </div>
+
+          <div class="brand-list-header">
+            <span class="section-heading">全部厂牌库（内置原创 + 我的自定义）</span>
+          </div>
+          <div id="brandManagerList" class="brand-manager-list"></div>
+        </div>
+
+        <!-- Tab 3: Skin & Blind Box -->
+        <div id="tabExperience" class="console-pane hidden">
+          <div class="section-heading">选择邮箱客户端皮肤</div>
+          <div class="skin-cards">
+            <button type="button" class="skin-card" data-skin="domestic">
+              <div class="skin-preview skin-preview-domestic">
+                <div class="sp-top"></div><div class="sp-body"><div class="sp-nav"></div><div class="sp-list"></div><div class="sp-read"></div></div>
+              </div>
+              <div class="skin-card-name">经典国内邮箱风</div>
+              <div class="skin-card-desc">校招、大厂、国企、考研党肌肉记忆首选</div>
+            </button>
+            <button type="button" class="skin-card" data-skin="modern">
+              <div class="skin-preview skin-preview-modern">
+                <div class="sp-top"></div><div class="sp-body"><div class="sp-nav"></div><div class="sp-list"></div><div class="sp-read"></div></div>
+              </div>
+              <div class="skin-card-name">现代国际邮箱风</div>
+              <div class="skin-card-desc">外企、硅谷、海外名校 Admit 沉浸标配</div>
+            </button>
+          </div>
+
+          <div class="console-section">
+            <div class="section-row">
+              <span class="section-heading">自动连续投递（随机区间模式）</span>
+              <label class="switch-row">
+                <input id="cfgAutoDropToggle" type="checkbox" />
+                <span id="cfgAutoDropStatus">已关闭</span>
+              </label>
+            </div>
+            <div class="delay-row" style="margin-bottom: 10px;">
+              <span>随机间隔：</span>
+              <input id="cfgAutoDropMin" type="number" min="3" max="600" value="10" style="width: 68px; height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); background: #1f2937; color: #f9fafb; text-align: center;" />
+              <span>秒 ~</span>
+              <input id="cfgAutoDropMax" type="number" min="3" max="600" value="60" style="width: 68px; height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); background: #1f2937; color: #f9fafb; text-align: center;" />
+              <span>秒</span>
+            </div>
+            <div class="delay-row" style="margin-bottom: 12px;">
+              <span>快捷预设：</span>
+              <div class="delay-chips" id="autoDropIntervalChips">
+                <button type="button" class="delay-chip" data-min="5" data-max="15">高频 5~15 秒</button>
+                <button type="button" class="delay-chip active" data-min="10" data-max="60">自然 10~60 秒</button>
+                <button type="button" class="delay-chip" data-min="30" data-max="120">沉浸 30~120 秒</button>
+                <button type="button" class="delay-chip" data-min="60" data-max="180">慢享 1~3 分钟</button>
+              </div>
+            </div>
+            <div class="pool-config-box">
+              <div class="pool-row">
+                <span class="pool-label">来信赛道：</span>
+                <div class="pool-chips" id="poolTrackChips">
+                  <button type="button" class="pool-chip active" data-pool-track="offer">职场 Offer</button>
+                  <button type="button" class="pool-chip active" data-pool-track="postgrad">考研拟录取</button>
+                  <button type="button" class="pool-chip active" data-pool-track="study">留学 Admit</button>
+                  <button type="button" class="pool-chip active" data-pool-track="civil">考公拟录用</button>
+                </div>
+              </div>
+              <div class="pool-row">
+                <span class="pool-label">薪资/档位：</span>
+                <div class="pool-chips" id="poolTierChips">
+                  <button type="button" class="pool-chip active" data-pool-tier="solid">稳健档</button>
+                  <button type="button" class="pool-chip active" data-pool-tier="ideal">理想档</button>
+                  <button type="button" class="pool-chip active" data-pool-tier="ssp">SSP 梦中情包</button>
+                </div>
+              </div>
+              <div class="pool-row">
+                <span class="pool-label">指定厂牌：</span>
+                <div class="pool-chips" id="poolBrandChips"></div>
+              </div>
+              <div class="pool-options-row">
+                <label class="switch-row">
+                  <input id="cfgPoolOnlyCustom" type="checkbox" />
+                  <span>仅投递我自定义添加的厂牌</span>
+                </label>
+                <label class="switch-row">
+                  <input id="cfgPoolIncludeReject" type="checkbox" />
+                  <span>偶发混入感谢信（约 15% 概率，反差更真实）</span>
+                </label>
+              </div>
+              <div class="pool-summary" id="poolSummary">当前投递池：已启用全部 12 个厂牌</div>
+            </div>
+          </div>
+
+          <div class="console-section">
+            <div class="section-heading">快捷体验模式</div>
+            <div class="quick-mode-grid">
+              <button type="button" id="btnModeLockWait" class="mode-card">
+                <div class="mode-card-title">手机锁屏来信模式</div>
+                <div class="mode-card-desc">黑屏壁纸等待 3 秒后弹出推送横幅，适合录制第一视角</div>
+              </button>
+              <button type="button" id="btnModeMultiBundle" class="mode-card">
+                <div class="mode-card-title">一秒手握三封惊喜</div>
+                <div class="mode-card-desc">连续投递不同赛道的三封正式通知，体验“幸福的烦恼”</div>
+              </button>
+              <button type="button" id="btnModeBlindBox" class="mode-card">
+                <div class="mode-card-title">全随机盲盒拆信</div>
+                <div class="mode-card-desc">不知道哪家公司、多少薪资，4 秒后揭晓答案</div>
+              </button>
+              <button type="button" id="btnModeResetAll" class="mode-card">
+                <div class="mode-card-title">恢复默认收件箱</div>
+                <div class="mode-card-desc">清空自定义记录，回到初始状态并重新触发 3 秒来信</div>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Tab 4: Dedicated Personal Profile Settings -->
+        <div id="tabProfile" class="console-pane hidden">
+          <div class="brand-form-card">
+            <div class="section-heading" style="margin-bottom: 12px;">默认收件人档案（全局永久生效）</div>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>默认姓名 / 昵称</span>
+                <input id="profileDefaultName" type="text" placeholder="例如：张三" maxlength="24" />
+              </label>
+              <label class="form-field">
+                <span>默认收件邮箱（展示用）</span>
+                <input id="profileDefaultEmail" type="text" placeholder="例如：name@qq.com" maxlength="64" />
+              </label>
+            </div>
+            <div class="toggle-grid" style="margin-top: 14px;">
+              <label class="switch-row">
+                <input id="profileSyncExisting" type="checkbox" checked />
+                <span>保存时同时把收件箱里已收到的 Offer 信件也改名</span>
+              </label>
+              <label class="switch-row">
+                <input id="profileSoundDefault" type="checkbox" checked />
+                <span>新邮件抵达时播放轻柔提示音</span>
+              </label>
+              <label class="switch-row">
+                <input id="profilePrivacyDefault" type="checkbox" />
+                <span>默认开启隐私打码（模糊姓名、邮箱与薪资）</span>
+              </label>
+            </div>
+            <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button id="btnRestoreDemoUser" type="button" class="ghost-btn-dark">恢复默认演示名（林致远）</button>
+              <button id="btnSaveProfileSettings" type="button" class="console-primary-btn">保存为我的默认设置</button>
+            </div>
+          </div>
+          <div class="compliance-notice">
+            说明：个人设置独立存储在浏览器本地（不上传服务器）。即使点击「重置默认演示收件箱」，也会继续保留你设置的默认姓名和邮箱。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Card Modal -->
+  <div id="shareModal" class="modal-backdrop hidden">
+    <div class="share-dialog">
+      <div class="composer-header">
+        <span>生成纪念分享卡片（含防伪角标）</span>
+        <button id="btnShareClose" class="icon-btn-sm">×</button>
+      </div>
+      <div class="share-body">
+        <canvas id="shareCanvas" width="760" height="980"></canvas>
+        <div class="share-controls">
+          <label class="switch-row">
+            <input id="shareMaskToggle" type="checkbox" />
+            <span>脱敏显示（隐藏姓名、邮箱与部分数字）</span>
+          </label>
+          <div class="share-note">分享卡片默认带「模拟体验 · 非真实录用凭证」防伪角标，适合发朋友圈/小红书立 Flag 与接好运。</div>
+          <button id="btnDownloadShare" class="primary-btn" style="width: 100%; justify-content: center;">保存 PNG 纪念卡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Lock Screen Waiting Mode -->
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-topbar">
+      <span class="lock-carrier">5G</span>
+      <button id="btnExitLock" class="lock-exit-btn">返回邮箱</button>
+    </div>
+    <div class="lock-clock-wrap">
+      <div class="lock-date" id="lockDate">12月28日 星期一</div>
+      <div class="lock-time" id="lockTime">23:12</div>
+    </div>
+    <div class="lock-hint" id="lockHint">正在等待新邮件送达…</div>
+    <div id="lockNotifStack" class="lock-notif-stack"></div>
+    <div class="lock-bottom">
+      <div class="lock-home-bar"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Celebratory Canvas (only used on Accept if user clicks) -->
+  <canvas id="fxCanvas" class="fx-canvas hidden"></canvas>
+
+  <!-- Ordered Scripts (works on both file:// and http://) -->
+  <script src="js/templates.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
