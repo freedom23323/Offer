@@ -5,6 +5,7 @@
 | 风格原型 | 模拟器原创映射 | 标志配色 | 文案灵魂 / 核心术语 |
 | :--- | :--- | :--- | :--- |
 | **OpenAI** | `OpenMind AI` | 极简曜石黑 `#0d0d0d` | `Member of Technical Staff`、**PPUs (Profit Participation Units)**、Tender Offers、安全构建 AGI 使命感 |
+| **Anthropic** | `AnthroLab AI` | 暖陶土橙 `#c96442` | `Member of Technical Staff`（对齐与可解释性研究）、RSUs（4 年归属）、22 周育儿假、$500/月津贴、1:1 股权捐赠匹配 |
 | **DeepSeek** | `深探求索 DeepQuest AI` | 深蓝极客 `#3b5bff` | 杭州/北京双研发中心、扁平科研极客风、`14-16 薪`、百万级总包、AGI/推理框架 |
 | **网易游戏（雷火/互娱）** | `网翼游戏（热爱者互娱）` | 热血正红 `#c8161d` | “游戏热爱者 / 纯粹热爱，火力全开”、项目爆款年终、免费三餐夜宵、泳池健身房 |
 | **腾讯** | `腾跃科技 TengYue` | 经典科技蓝 `#0052d9` | “科技向善”、严谨规整大厂排版、安居免息借款、背调与合规提示详尽 |
