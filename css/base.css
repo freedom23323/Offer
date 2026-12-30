@@ -1177,6 +1177,103 @@ button {
   color: #98a2b3;
 }
 
+/* Tailored Brand Card Themes: Editorial Warm (Anthropic) & Mono Obsidian (OpenAI) */
+.letter-editorial-warm {
+  background: #faf7f2;
+  border-color: #e5dccf;
+}
+.letter-editorial-warm .letter-header-strip {
+  border-bottom-color: #e8dfd1;
+}
+.letter-editorial-warm .letter-kv-box {
+  background: #ffffff;
+  border-left-color: #c96442;
+  border: 1px solid #e8dfd1;
+  border-left-width: 3px;
+}
+.letter-editorial-warm .letter-deadline {
+  background: #f4eee4;
+  border-color: #e5dccf;
+}
+.letter-editorial-warm .letter-footer-legal {
+  background: #f3ede2;
+  border-top-color: #e5dccf;
+  color: #8b8378;
+}
+
+.letter-mono-obsidian {
+  border-color: #d4d4d8;
+}
+.letter-obsidian-head {
+  background: #0d0d0d;
+  color: #ffffff;
+  padding: 18px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.letter-mono-obsidian .letter-kv-box {
+  background: #f4f4f5;
+  border-left-color: #0d0d0d;
+}
+.letter-mono-obsidian .letter-deadline {
+  background: #fafafa;
+  border-color: #d4d4d8;
+}
+
+/* Subtle Rarity Pills (R / SR / SSR) */
+.rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+  line-height: 1.3;
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.rarity-pill.r-R {
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+}
+.rarity-pill.r-SR {
+  color: #4338ca;
+  background: #eef2ff;
+  border: 1px solid #a5b4fc;
+}
+.rarity-pill.r-SSR {
+  color: #b45309;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+}
+
+.collection-header-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+.collection-header-btn:hover {
+  background: #fef3c7;
+  color: #92400e;
+}
+.col-icon {
+  color: #f59e0b;
+  font-size: 13px;
+}
+.collection-header-btn.bump {
+  animation: badgeBump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); background: #fde68a; }
+  100% { transform: scale(1); }
+}
+
 /* Iconic Game-Studio Intent Letter Poster Card (inspired by ref layout, 100% original assets) */
 .game-intent-poster {
   position: relative;

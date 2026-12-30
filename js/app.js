@@ -5,8 +5,9 @@
   const A = window.OfferAudio;
   const E = window.OfferExport;
 
-  const STORAGE_KEY = "offer_sim_state_v5";
+  const STORAGE_KEY = "offer_sim_state_v6";
   const PROFILE_KEY = "offer_sim_profile_v2";
+  const COLLECTION_KEY = "offer_sim_collection_v1";
 
   const ICONS = {
     inbox: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
@@ -78,6 +79,13 @@
     fullPoolUnlocked: false,
     autoDropTimer: null,
     lastAutoBrandId: null,
+    // Stamp Collection Book (R / SR / SSR)
+    collection: {
+      stamps: {}, // key: `${brandId}::${roleRarity}` -> { count, firstAt, roleTitle, companyRarity, roleRarity }
+      totalDraws: 0,
+      pityCounter: 0,
+    },
+    collectionFilter: "all",
     // Timers
     pendingTimers: [],
     lockClockTimer: null,
@@ -115,6 +123,74 @@
       if (typeof p.soundEnabled === "boolean") state.soundEnabled = p.soundEnabled;
       if (typeof p.privacyMode === "boolean") state.privacyMode = p.privacyMode;
     } catch (_) {}
+  }
+
+  function saveCollection() {
+    try {
+      localStorage.setItem(COLLECTION_KEY, JSON.stringify(state.collection));
+    } catch (_) {}
+  }
+
+  function loadCollection() {
+    try {
+      const raw = localStorage.getItem(COLLECTION_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        state.collection = {
+          stamps: p.stamps || {},
+          totalDraws: Number(p.totalDraws) || 0,
+          pityCounter: Number(p.pityCounter) || 0,
+        };
+      }
+    } catch (_) {}
+  }
+
+  function getStampKey(brandId, roleRarity) {
+    return `${brandId}::${roleRarity}`;
+  }
+
+  function recordStamp(email) {
+    if (!email || !email.isHero) return { isNew: false };
+    const cR = email.companyRarity || (email.brandSnapshot && email.brandSnapshot.rarity) || "SR";
+    const rR = email.roleRarity || "SR";
+    const key = getStampKey(email.brandId, rR);
+    const existing = state.collection.stamps[key];
+    const isNew = !existing;
+    state.collection.totalDraws += 1;
+    if (rR === "SSR") state.collection.pityCounter = 0;
+    else state.collection.pityCounter += 1;
+
+    if (isNew) {
+      state.collection.stamps[key] = {
+        count: 1,
+        firstAt: Date.now(),
+        roleTitle: email.cfgSnapshot ? email.cfgSnapshot.role : "",
+        companyRarity: cR,
+        roleRarity: rR,
+      };
+    } else {
+      existing.count += 1;
+    }
+    saveCollection();
+    syncCollectionBadge(isNew);
+    return { isNew, companyRarity: cR, roleRarity: rR, count: state.collection.stamps[key].count };
+  }
+
+  function syncCollectionBadge(animate = false) {
+    const allBrands = getAllBrands();
+    const totalSlots = allBrands.length * 3;
+    const gotSlots = Object.keys(state.collection.stamps).filter((k) => {
+      const bid = k.split("::")[0];
+      return allBrands.some((b) => b.id === bid);
+    }).length;
+    const el = $("collectionBadge");
+    if (el) el.textContent = `${gotSlots}/${totalSlots}`;
+    if (animate && $("btnCollection")) {
+      $("btnCollection").classList.remove("bump");
+      void $("btnCollection").offsetWidth;
+      $("btnCollection").classList.add("bump");
+    }
   }
 
   function saveState() {
@@ -338,7 +414,12 @@
       if (e.decisionStatus === "accepted") statusTag = `<span class="row-tag status-accepted">已接受</span>`;
       else if (e.decisionStatus === "declined") statusTag = `<span class="row-tag status-declined">已婉拒</span>`;
       else if (e.decisionStatus === "negotiating") statusTag = `<span class="row-tag status-negotiating">沟通中</span>`;
-      else if (e.label) statusTag = `<span class="row-tag" style="color:${e.labelColor};background:${e.labelColor}14;">${e.label}</span>`;
+      else if (e.isHero && (e.companyRarity || e.roleRarity)) {
+        const cr = e.companyRarity || "SR";
+        const rr = e.roleRarity || "SR";
+        const topR = (cr === "SSR" || rr === "SSR") ? "SSR" : (cr === "SR" || rr === "SR") ? "SR" : "R";
+        statusTag = `<span class="rarity-pill r-${topR}">${cr}/${rr}</span>`;
+      } else if (e.label) statusTag = `<span class="row-tag" style="color:${e.labelColor};background:${e.labelColor}14;">${e.label}</span>`;
 
       return `
         <div class="email-row ${e.unread ? "unread" : ""} ${isSelected ? "selected" : ""} ${e._fresh ? "fresh-arrival" : ""}" data-id="${e.id}">
@@ -487,6 +568,7 @@
         <div class="reading-subject-line">
           <h1 class="reading-subject">${escapeHtml(email.subject)}</h1>
           <div class="reading-tag-group">
+            ${email.isHero ? `<span class="rarity-pill r-${email.companyRarity || "SR"}">机构 ${email.companyRarity || "SR"}</span><span class="rarity-pill r-${email.roleRarity || "SR"}">岗位 ${email.roleRarity || "SR"}</span>` : ""}
             ${email.label ? `<span class="subject-pill" style="color:${email.labelColor};background:${email.labelColor}14;">${email.label}</span>` : ""}
           </div>
         </div>
@@ -624,8 +706,16 @@
       updateDocumentTitle();
     }
 
+    let stampResult = null;
+    if (email.isHero) {
+      stampResult = recordStamp(email);
+    }
+
     if (!opts.silent) {
       if (state.soundEnabled) A.playArrivalChime();
+      if (stampResult && stampResult.isNew && $("lockScreen").classList.contains("hidden")) {
+        showToast(`新邮票入册！[${stampResult.companyRarity}] ${email.brandSnapshot.name} × [${stampResult.roleRarity}] 岗位`, 3400);
+      }
       if (!$("lockScreen").classList.contains("hidden")) {
         pushLockScreenBanner(email);
       } else {
@@ -905,10 +995,146 @@
   function switchConsoleTab(tab) {
     document.querySelectorAll(".console-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     $("tabGenerate").classList.toggle("hidden", tab !== "generate");
+    $("tabCollection").classList.toggle("hidden", tab !== "collection");
     $("tabBrands").classList.toggle("hidden", tab !== "brands");
     $("tabExperience").classList.toggle("hidden", tab !== "experience");
     $("tabProfile").classList.toggle("hidden", tab !== "profile");
     if (tab === "profile") syncProfileSettingsTab();
+    if (tab === "collection") renderCollectionBook();
+  }
+
+  function renderCollectionBook() {
+    const all = getAllBrands();
+    const totalCompanies = all.length;
+    const totalStamps = totalCompanies * 3;
+    let ownedCompanies = 0;
+    let ownedStamps = 0;
+    const tierCounts = { R: 0, SR: 0, SSR: 0 };
+    const tierTotals = { R: 0, SR: 0, SSR: 0 };
+
+    all.forEach((b) => {
+      const cr = b.rarity || "SR";
+      tierTotals[cr] = (tierTotals[cr] || 0) + 1;
+      let any = false;
+      ["R", "SR", "SSR"].forEach((rk) => {
+        if (state.collection.stamps[getStampKey(b.id, rk)]) {
+          ownedStamps++;
+          any = true;
+        }
+      });
+      if (any) {
+        ownedCompanies++;
+        tierCounts[cr] = (tierCounts[cr] || 0) + 1;
+      }
+    });
+
+    const pct = totalStamps ? Math.round((ownedStamps / totalStamps) * 100) : 0;
+    const pityLeft = Math.max(0, 8 - state.collection.pityCounter);
+    $("collectionStats").innerHTML = `
+      <div class="col-stat-top">
+        <span class="col-stat-main">已集齐 ${ownedCompanies} / ${totalCompanies} 家机构 · ${ownedStamps} / ${totalStamps} 张岗位邮票（${pct}%）</span>
+        <span class="col-stat-sub">累计开信 ${state.collection.totalDraws} 封 · ${pityLeft === 0 ? "下一封必出 SSR 岗位保底！" : `距 SSR 岗位保底 ${pityLeft} 抽`}</span>
+      </div>
+      <div class="col-progress-track"><div class="col-progress-fill" style="width:${pct}%;"></div></div>
+      <div class="col-tier-row">
+        <span><strong style="color:#fcd34d;">SSR 传奇机构</strong>：${tierCounts.SSR}/${tierTotals.SSR}</span>
+        <span><strong style="color:#a5b4fc;">SR 进阶机构</strong>：${tierCounts.SR}/${tierTotals.SR}</span>
+        <span><strong style="color:#cbd5e1;">R 稳健机构</strong>：${tierCounts.R}/${tierTotals.R}</span>
+      </div>
+    `;
+
+    const f = state.collectionFilter || "all";
+    document.querySelectorAll("#collectionFilterBar .delay-chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.colFilter === f);
+    });
+
+    const filtered = all.filter((b) => {
+      const hasAny = ["R", "SR", "SSR"].some((rk) => !!state.collection.stamps[getStampKey(b.id, rk)]);
+      const hasAll = ["R", "SR", "SSR"].every((rk) => !!state.collection.stamps[getStampKey(b.id, rk)]);
+      if (f === "SSR" || f === "SR" || f === "R") return (b.rarity || "SR") === f;
+      if (f === "owned") return hasAny;
+      if (f === "missing") return !hasAll;
+      return true;
+    });
+
+    $("collectionGrid").innerHTML = filtered.map((b) => {
+      const cr = b.rarity || "SR";
+      const variants = T.getRoleVariants(b);
+      const anyGot = ["R", "SR", "SSR"].some((rk) => !!state.collection.stamps[getStampKey(b.id, rk)]);
+      const slots = ["R", "SR", "SSR"].map((rk) => {
+        const entry = state.collection.stamps[getStampKey(b.id, rk)];
+        const v = variants[rk];
+        if (entry) {
+          return `<div class="stamp-slot got s-${rk}" data-jump-brand="${b.id}" data-jump-role="${rk}" title="${escapeHtml(v.role)}（点击查看或重发）"><div>${rk} ×${entry.count}</div><div class="stamp-slot-sub">${escapeHtml(v.role.slice(0, 8))}</div></div>`;
+        }
+        return `<div class="stamp-slot" data-summon-brand="${b.id}" data-summon-role="${rk}" title="未收集：点击直接定向试抽"><div>${rk}</div><div class="stamp-slot-sub">未解锁</div></div>`;
+      }).join("");
+
+      return `
+        <div class="col-card r-${cr} ${anyGot ? "unlocked" : "locked"}">
+          <div class="col-card-head">
+            <div class="col-logo ${anyGot ? "" : "locked-logo"}" style="background:${b.color};">${anyGot ? escapeHtml(b.short) : "?"}</div>
+            <div class="col-info">
+              <div class="col-name-line">
+                <span class="col-name">${escapeHtml(b.name)}</span>
+                <span class="rarity-pill r-${cr}">${cr}</span>
+              </div>
+              <div class="col-meta">${T.TRACK_META[b.track].label} · ${escapeHtml(b.city)}</div>
+            </div>
+          </div>
+          <div class="col-stamps">${slots}</div>
+        </div>
+      `;
+    }).join("");
+
+    // Click collected slot -> jump to latest matching email; click locked slot -> summon it!
+    $("collectionGrid").querySelectorAll("[data-jump-brand]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const bid = el.dataset.jumpBrand;
+        const rr = el.dataset.jumpRole;
+        const existing = state.emails.find((e) => e.isHero && e.brandId === bid && (e.roleRarity || "SR") === rr)
+          || state.emails.find((e) => e.isHero && e.brandId === bid);
+        if (existing) {
+          $("consoleModal").classList.add("hidden");
+          state.folder = "inbox";
+          state.labelFilter = null;
+          selectEmail(existing.id, true);
+        } else {
+          summonSpecificStamp(bid, rr);
+        }
+      });
+    });
+    $("collectionGrid").querySelectorAll("[data-summon-brand]").forEach((el) => {
+      el.addEventListener("click", () => {
+        summonSpecificStamp(el.dataset.summonBrand, el.dataset.summonRole);
+      });
+    });
+  }
+
+  function summonSpecificStamp(brandId, roleRarity) {
+    const brand = T.getBrandById(getAllBrands(), brandId);
+    if (!brand) return;
+    const variant = T.getRoleVariants(brand)[roleRarity] || T.getRoleVariants(brand).SR;
+    const tierKey = T.RARITY_META[roleRarity].tierKey;
+    const mail = T.createHeroEmail(brand, {
+      name: state.user.name,
+      email: state.user.email,
+      role: variant.role,
+      dept: variant.dept || brand.dept,
+      city: brand.city,
+      rank: variant.rank || brand.rank,
+      roleRarity,
+      startDate: T.TRACK_META[brand.track].defaultStart,
+      comp: brand.tiers[tierKey] || brand.tiers.ideal,
+      includeHistory: true,
+      hideCompInBody: true,
+    });
+    $("consoleModal").classList.add("hidden");
+    state.folder = "inbox";
+    state.labelFilter = null;
+    renderAll();
+    deliverIncomingEmail(mail);
+    selectEmail(mail.id, true);
   }
 
   function syncProfileSettingsTab() {
@@ -991,16 +1217,19 @@
 
   function renderBrandManager() {
     const all = getAllBrands();
-    $("brandManagerList").innerHTML = all.map((b) => `
+    $("brandManagerList").innerHTML = all.map((b) => {
+      const cr = b.rarity || "SR";
+      return `
       <div class="bm-item">
         <div class="bm-logo" style="background:${b.color};">${escapeHtml(b.short)}</div>
         <div class="bm-info">
-          <div class="bm-name">${escapeHtml(b.name)}<span class="bm-tag ${b.builtin ? "" : "custom"}">${b.builtin ? "原创内置" : "自定义"}</span></div>
+          <div class="bm-name">${escapeHtml(b.name)}<span class="rarity-pill r-${cr}" style="margin-left:5px;">${cr}</span><span class="bm-tag ${b.builtin ? "" : "custom"}">${b.builtin ? "原创内置" : "自定义"}</span></div>
           <div class="bm-meta">${T.TRACK_META[b.track].label} · ${escapeHtml(b.domain)}</div>
         </div>
         ${b.builtin ? "" : `<button class="bm-del" data-del-brand="${b.id}">删除</button>`}
       </div>
-    `).join("");
+    `;
+    }).join("");
 
     $("brandManagerList").querySelectorAll(".bm-del").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1024,11 +1253,13 @@
     const domain = $("newBrandDomain").value.trim() || "careers.custom.example";
     const color = $("newBrandColor").value || "#1e5ed8";
     const city = $("newBrandCity").value.trim() || "上海";
+    const rarity = ($("newBrandRarity") && $("newBrandRarity").value) || "SR";
     const dept = $("newBrandDept").value.trim() || (track === "study" ? "School of Engineering" : track === "postgrad" ? "核心优势学院" : "核心业务中心");
     const defaultTiers = T.BUILTIN_BRANDS.find((b) => b.track === track).tiers;
 
     const newBrand = {
       id: "custom-" + Date.now(),
+      rarity,
       track,
       name,
       en,
@@ -1057,6 +1288,7 @@
     $("newBrandEn").value = "";
     $("newBrandDomain").value = "";
     renderBrandManager();
+    syncCollectionBadge(false);
     state.cfgTrack = track;
     syncConsoleForm();
     $("cfgBrand").value = newBrand.id;
@@ -1180,6 +1412,17 @@
     }
   }
 
+  function pickWeightedItem(items, weightFn) {
+    const weights = items.map((x) => Math.max(1, weightFn(x)));
+    const sum = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum;
+    for (let i = 0; i < items.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+  }
+
   function buildRandomBlindMail(respectPool = false) {
     if (respectPool && state.autoDropIncludeReject && Math.random() < 0.15) {
       const now = new Date();
@@ -1213,19 +1456,45 @@
 
     const all = respectPool ? getEligiblePoolBrands() : getAllBrands();
     const candidates = all.length > 1 ? all.filter((b) => b.id !== state.lastAutoBrandId) : all;
-    const brand = candidates[Math.floor(Math.random() * candidates.length)];
+    // Weighted company rarity (R 44 / SR 38 / SSR 18), slightly nudged if uncollected!
+    const brand = pickWeightedItem(candidates, (b) => {
+      const cr = b.rarity || "SR";
+      const base = (T.RARITY_META[cr] && T.RARITY_META[cr].companyWeight) || 30;
+      const missingCount = ["R", "SR", "SSR"].filter((rk) => !state.collection.stamps[getStampKey(b.id, rk)]).length;
+      return base * (missingCount > 0 ? 1.35 : 0.7);
+    });
     state.lastAutoBrandId = brand.id;
-    const tierKeys = (respectPool && state.autoDropTiers.length > 0) ? state.autoDropTiers : ["solid", "ideal", "ssp"];
-    const tierKey = tierKeys[Math.floor(Math.random() * tierKeys.length)];
+
+    // Map allowed tier selection to role rarities (with soft pity after 8 non-SSR pulls!)
+    const tierToRarity = { solid: "R", ideal: "SR", ssp: "SSR" };
+    const allowedRoleRarities = (respectPool && state.autoDropTiers.length > 0)
+      ? state.autoDropTiers.map((tk) => tierToRarity[tk] || "SR")
+      : ["R", "SR", "SSR"];
+
+    let roleRarity;
+    if (state.collection.pityCounter >= 8 && allowedRoleRarities.includes("SSR")) {
+      roleRarity = "SSR";
+    } else {
+      roleRarity = pickWeightedItem(allowedRoleRarities, (rk) => {
+        const base = (T.RARITY_META[rk] && T.RARITY_META[rk].roleWeight) || 30;
+        const missing = !state.collection.stamps[getStampKey(brand.id, rk)];
+        return base * (missing ? 1.35 : 0.8);
+      });
+    }
+
+    const variant = T.getRoleVariants(brand)[roleRarity] || T.getRoleVariants(brand).SR;
+    const tierKey = T.RARITY_META[roleRarity].tierKey;
+
     return T.createHeroEmail(brand, {
       name: state.user.name,
       email: state.user.email,
-      role: brand.role,
-      dept: brand.dept,
+      role: variant.role,
+      dept: variant.dept || brand.dept,
       city: brand.city,
-      rank: brand.rank,
+      rank: variant.rank || brand.rank,
+      roleRarity,
       startDate: T.TRACK_META[brand.track].defaultStart,
-      comp: brand.tiers[tierKey],
+      comp: brand.tiers[tierKey] || brand.tiers.ideal,
       includeHistory: true,
       hideCompInBody: true,
     });
@@ -1424,6 +1693,7 @@
       dept: defaultBrand.dept,
       city: defaultBrand.city,
       rank: defaultBrand.rank,
+      roleRarity: "SR",
       startDate: T.TRACK_META.offer.defaultStart,
       comp: defaultBrand.tiers.ideal,
       includeHistory: true,
@@ -1461,6 +1731,14 @@
     });
 
     // Header buttons
+    $("btnCollection").addEventListener("click", () => openConsole("collection"));
+    document.querySelectorAll("#collectionFilterBar .delay-chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        state.collectionFilter = c.dataset.colFilter;
+        renderCollectionBook();
+      });
+    });
+
     $("btnAutoDrop").addEventListener("click", () => {
       setAutoDrop(!state.autoDropEnabled);
     });
@@ -1703,6 +1981,7 @@
         dept: $("cfgDept").value.trim() || brand.dept,
         city: $("cfgCity").value.trim() || brand.city,
         rank: $("cfgRank").value.trim() || brand.rank,
+        roleRarity: state.cfgTier === "ssp" ? "SSR" : state.cfgTier === "solid" ? "R" : "SR",
         startDate: $("cfgStartDate").value.trim() || T.TRACK_META[brand.track].defaultStart,
         comp: readCompFields(brand.track),
         includeHistory: $("cfgIncludeHistory").checked,
@@ -1862,12 +2141,14 @@
   function init() {
     bindEvents();
     loadProfileOnly();
+    loadCollection();
     const loaded = loadState();
     document.body.classList.toggle("privacy-mode", state.privacyMode);
     $("btnPrivacy").classList.toggle("active", state.privacyMode);
     applySkin();
     syncUserProfileUI();
     syncAutoDropUI();
+    syncCollectionBadge(false);
     $("btnSound").classList.toggle("active", state.soundEnabled);
 
     if (loaded) {

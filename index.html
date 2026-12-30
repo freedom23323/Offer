@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>收件箱 - 邮件</title>
-  <link rel="stylesheet" href="css/base.css?v=20261230b" />
-  <link rel="stylesheet" href="css/skin-domestic.css?v=20261230b" />
-  <link rel="stylesheet" href="css/skin-modern.css?v=20261230b" />
-  <link rel="stylesheet" href="css/pdf-viewer.css?v=20261230b" />
-  <link rel="stylesheet" href="css/overlays.css?v=20261230b" />
+  <link rel="stylesheet" href="css/base.css?v=20261230c" />
+  <link rel="stylesheet" href="css/skin-domestic.css?v=20261230c" />
+  <link rel="stylesheet" href="css/skin-modern.css?v=20261230c" />
+  <link rel="stylesheet" href="css/pdf-viewer.css?v=20261230c" />
+  <link rel="stylesheet" href="css/overlays.css?v=20261230c" />
 </head>
 <body class="skin-domestic">
   <!-- Main Mail Application Shell -->
@@ -32,6 +32,10 @@
       </div>
 
       <div class="header-right">
+        <button id="btnCollection" class="header-tool-btn collection-header-btn" title="集邮图鉴：查看公司与岗位 R / SR / SSR 收集进度">
+          <span class="col-icon">★</span>
+          <span id="collectionBadge">0/60</span>
+        </button>
         <button id="btnAutoDrop" class="header-tool-btn" title="自动连续投递：像秋招旺季一样定时随机来新 Offer">
           <span class="auto-dot" id="autoDropDot"></span>
           <span class="hide-sm">自动发信</span>
@@ -252,6 +256,7 @@
 
       <div class="console-tabs">
         <button class="console-tab active" data-tab="generate">生成来信</button>
+        <button class="console-tab" data-tab="collection">集邮图鉴</button>
         <button class="console-tab" data-tab="brands">我的厂牌库</button>
         <button class="console-tab" data-tab="experience">皮肤与盲盒</button>
         <button class="console-tab" data-tab="profile">个人设置</button>
@@ -354,6 +359,20 @@
           </div>
         </div>
 
+        <!-- Tab: Stamp Collection Book (R / SR / SSR) -->
+        <div id="tabCollection" class="console-pane hidden">
+          <div id="collectionStats" class="collection-stats"></div>
+          <div class="collection-filter-bar" id="collectionFilterBar">
+            <button type="button" class="delay-chip active" data-col-filter="all">全部机构</button>
+            <button type="button" class="delay-chip" data-col-filter="SSR">SSR 传奇</button>
+            <button type="button" class="delay-chip" data-col-filter="SR">SR 进阶</button>
+            <button type="button" class="delay-chip" data-col-filter="R">R 稳健</button>
+            <button type="button" class="delay-chip" data-col-filter="owned">已收集</button>
+            <button type="button" class="delay-chip" data-col-filter="missing">未集齐</button>
+          </div>
+          <div id="collectionGrid" class="collection-grid"></div>
+        </div>
+
         <!-- Tab 2: Custom Brand Manager -->
         <div id="tabBrands" class="console-pane hidden">
           <div class="brand-form-card">
@@ -387,6 +406,14 @@
               <label class="form-field">
                 <span>默认城市</span>
                 <input id="newBrandCity" type="text" placeholder="如：杭州" />
+              </label>
+              <label class="form-field">
+                <span>机构稀有度（集邮）</span>
+                <select id="newBrandRarity">
+                  <option value="SSR">SSR · 传奇（梦中情司）</option>
+                  <option value="SR" selected>SR · 进阶（热门名企）</option>
+                  <option value="R">R · 稳健（优质机构）</option>
+                </select>
               </label>
               <label class="form-field form-span-2">
                 <span>默认部门 / 学院</span>
@@ -589,10 +616,10 @@
   <canvas id="fxCanvas" class="fx-canvas hidden"></canvas>
 
   <!-- Ordered Scripts (works on both file:// and http://) -->
-  <script src="js/templates.js?v=20261230b"></script>
-  <script src="js/noise.js?v=20261230b"></script>
-  <script src="js/audio.js?v=20261230b"></script>
-  <script src="js/export.js?v=20261230b"></script>
-  <script src="js/app.js?v=20261230b"></script>
+  <script src="js/templates.js?v=20261230c"></script>
+  <script src="js/noise.js?v=20261230c"></script>
+  <script src="js/audio.js?v=20261230c"></script>
+  <script src="js/export.js?v=20261230c"></script>
+  <script src="js/app.js?v=20261230c"></script>
 </body>
 </html>

@@ -55,10 +55,44 @@
     },
   };
 
-  /* 11 Original High-Realism Presets across 4 Tracks (Zero real trademarks/domains) */
+  const RARITY_META = {
+    R: {
+      code: "R",
+      label: "R · 稳健",
+      color: "#475569",
+      bg: "#f1f5f9",
+      border: "#cbd5e1",
+      tierKey: "solid",
+      companyWeight: 44,
+      roleWeight: 50,
+    },
+    SR: {
+      code: "SR",
+      label: "SR · 进阶",
+      color: "#4338ca",
+      bg: "#eef2ff",
+      border: "#a5b4fc",
+      tierKey: "ideal",
+      companyWeight: 38,
+      roleWeight: 34,
+    },
+    SSR: {
+      code: "SSR",
+      label: "SSR · 传奇",
+      color: "#b45309",
+      bg: "#fef3c7",
+      border: "#f59e0b",
+      tierKey: "ssp",
+      companyWeight: 18,
+      roleWeight: 16,
+    },
+  };
+
+  /* 20 Original High-Realism Presets across 4 Tracks + R/SR/SSR Rarity */
   const BUILTIN_BRANDS = [
     {
       id: "mahafish",
+      rarity: "SSR",
       track: "offer",
       name: "马哈鱼游戏",
       en: "MahaFish Interactive",
@@ -81,11 +115,17 @@
         ideal: { monthly: 30000, months: 16, bonus: "50,000", equity: "核心项目分红池", signon: "20,000" },
         ssp:   { monthly: 40000, months: 16, bonus: "120,000", equity: "年度特别项目奖", signon: "50,000" },
       },
+      roleVariants: {
+        R:   { role: "游戏测试开发 / 运营专员", rank: "G4 / 正式员工", dept: "全球发行与质量中心" },
+        SR:  { role: "游戏客户端研发工程师（Unity/UE）", rank: "G5 / 正式员工", dept: "开放世界引擎中心" },
+        SSR: { role: "SSP · 开放世界核心主程预备", rank: "G6 / 制作人专项", dept: "旗舰项目研发部" },
+      },
       perks: "16 薪基准（一年两次调薪回顾）、六险二金（含补充公积金与补充商保）、早十晚七弹性双休、免费三餐与咖啡吧、不限量零食饮料、年度体检（含直系家属关怀）、入职 10 天年假、节日典藏礼盒",
       builtin: true,
     },
     {
       id: "starmap",
+      rarity: "R",
       track: "offer",
       name: "星图智联",
       en: "StarMap Technologies",
@@ -113,6 +153,7 @@
     },
     {
       id: "openmind",
+      rarity: "SSR",
       track: "offer",
       name: "OpenMind AI",
       en: "OpenMind AI Research Inc.",
@@ -126,7 +167,7 @@
       dept: "Reasoning & Safety Systems",
       role: "Member of Technical Staff",
       rank: "MTS / Full-Time",
-      style: "foreign",
+      style: "mono-obsidian",
       lang: "en",
       address: "3180 Frontier Street, San Francisco, CA 94110",
       legal: "Building AGI safely and ensuring its benefits are broadly distributed to humanity. Strictly confidential offer terms.",
@@ -135,11 +176,17 @@
         ideal: { monthly: 340000, months: 12, bonus: "Periodic Tender Offers", equity: "USD 800,000 PPUs / yr (4-yr vest)", signon: "USD 100,000" },
         ssp:   { monthly: 450000, months: 12, bonus: "Annual Liquidity Event", equity: "USD 1,500,000 PPUs / yr (4-yr vest)", signon: "USD 200,000" },
       },
+      roleVariants: {
+        R:   { role: "Applied AI Engineer", rank: "IC3 / Full-Time", dept: "Product Engineering" },
+        SR:  { role: "Member of Technical Staff", rank: "MTS / Full-Time", dept: "Reasoning & Safety Systems" },
+        SSR: { role: "Staff MTS · Frontier Reasoning Lead", rank: "Principal Track", dept: "Core AGI Research" },
+      },
       perks: "Profit Participation Units (PPUs) with regular tender offers, full medical/dental/vision, daily catered meals, unlimited compute credits",
       builtin: true,
     },
     {
       id: "anthrolab",
+      rarity: "SSR",
       track: "offer",
       name: "AnthroLab AI",
       en: "AnthroLab Research PBC",
@@ -153,7 +200,7 @@
       dept: "Alignment & Interpretability Research",
       role: "Member of Technical Staff",
       rank: "MTS / Full-Time",
-      style: "foreign",
+      style: "editorial-warm",
       lang: "en",
       address: "548 Market Street, San Francisco, CA 94104",
       legal: "Building reliable, interpretable, and steerable AI systems for the long-term benefit of humanity. Strictly confidential offer terms.",
@@ -162,11 +209,17 @@
         ideal: { monthly: 330000, months: 12, bonus: "Annual Comp Review", equity: "USD 650,000 RSUs / yr (4-yr vest)", signon: "USD 60,000" },
         ssp:   { monthly: 450000, months: 12, bonus: "Top-band MTS Review", equity: "USD 1,200,000 RSUs / yr (4-yr vest)", signon: "USD 120,000" },
       },
+      roleVariants: {
+        R:   { role: "Research Operations & Eval Engineer", rank: "MTS-I / Full-Time", dept: "Safety Evaluations" },
+        SR:  { role: "Member of Technical Staff", rank: "MTS / Full-Time", dept: "Alignment & Interpretability Research" },
+        SSR: { role: "Principal MTS · Mechanistic Alignment", rank: "Staff+ Track", dept: "Frontier Interpretability Lab" },
+      },
       perks: "22 weeks paid parental leave, USD 500/mo wellness & time-saver stipend, optional 1:1 equity donation matching, full health/dental/vision, flexible PTO",
       builtin: true,
     },
     {
       id: "deepquest",
+      rarity: "SSR",
       track: "offer",
       name: "深探求索 DeepQuest",
       en: "DeepQuest Artificial Intelligence",
@@ -189,11 +242,17 @@
         ideal: { monthly: 55000, months: 14, bonus: "150,000", equity: "核心模型突破奖", signon: "100,000" },
         ssp:   { monthly: 80000, months: 16, bonus: "300,000", equity: "AGI 专项研究激励", signon: "200,000" },
       },
+      roleVariants: {
+        R:   { role: "推理框架优化工程师", rank: "工程研发序列", dept: "高性能计算系统组" },
+        SR:  { role: "深度学习研究员 - AGI", rank: "Research Scientist", dept: "AGI 前沿深度学习实验室" },
+        SSR: { role: "SSP · 核心基础模型架构师", rank: "顶尖学者专项", dept: "基础模型研究部" },
+      },
       perks: "14~16 薪行业顶配总包、扁平极客科研氛围、足额五险一金、餐补与住房支持、定期体检、带薪年假",
       builtin: true,
     },
     {
       id: "netwing",
+      rarity: "SR",
       track: "offer",
       name: "网翼游戏（热爱者互娱）",
       en: "NetWing Interactive Games",
@@ -216,11 +275,17 @@
         ideal: { monthly: 32000, months: 16, bonus: "80,000", equity: "爆款项目年终池", signon: "30,000" },
         ssp:   { monthly: 42000, months: 16, bonus: "180,000", equity: "重点 IP 专项奖金", signon: "80,000" },
       },
+      roleVariants: {
+        R:   { role: "游戏数值 / 关卡策划", rank: "正式员工", dept: "互娱发行与策划部" },
+        SR:  { role: "游戏引擎 / 研发工程师", rank: "核心项目组", dept: "雷炎工作室群" },
+        SSR: { role: "SSP · 旗舰 IP 图形架构师", rank: "金牌制作人预备", dept: "前沿渲染实验室" },
+      },
       perks: "早中晚免费三餐及夜宵、泳池与专业健身房、减压按摩室、过渡宿舍与房补、补充商业险及年度高端体检",
       builtin: true,
     },
     {
       id: "tengyue",
+      rarity: "SR",
       track: "offer",
       name: "腾跃科技 TengYue",
       en: "TengYue Technology",
@@ -243,11 +308,17 @@
         ideal: { monthly: 33000, months: 16, bonus: "60,000", equity: "120,000 元股票/年", signon: "30,000" },
         ssp:   { monthly: 44000, months: 16, bonus: "120,000", equity: "260,000 元股票/年", signon: "80,000" },
       },
+      roleVariants: {
+        R:   { role: "产品运营 / 后台研发（白菜）", rank: "8 级 / 正式员工", dept: "内容平台部" },
+        SR:  { role: "后台开发工程师（SP）", rank: "9 级 / 核心序列", dept: "平台与云技术事业群" },
+        SSR: { role: "SSP · 企鹅技术大咖计划", rank: "10 级 / 顶尖人才", dept: "基础模型与架构部" },
+      },
       perks: "安居免息借款计划、六险二金（公积金 12%）、免费早晚餐及班车、春节开门利是、年度高端体检",
       builtin: true,
     },
     {
       id: "beatleap",
+      rarity: "SR",
       track: "offer",
       name: "节拍跳动 BeatLeap",
       en: "BeatLeap Global",
@@ -270,11 +341,17 @@
         ideal: { monthly: 36000, months: 15, bonus: "70,000", equity: "150,000 元 RSU/年", signon: "50,000" },
         ssp:   { monthly: 46000, months: 16, bonus: "130,000", equity: "320,000 元 RSU/年", signon: "100,000" },
       },
+      roleVariants: {
+        R:   { role: "产品经理（正式岗）", rank: "1-2 / 正式员工", dept: "商业化增长部" },
+        SR:  { role: "推荐算法工程师（SP）", rank: "2-1 / 核心序列", dept: "核心内容与智能推荐部" },
+        SSR: { role: "SSP · Top Seed 顶尖人才", rank: "2-2 / 专项计划", dept: "Seed AI Research" },
+      },
       perks: "就近租房补贴、免费三餐及不限量下午茶、六险二金、健身房、带薪年假与补充商业医疗险",
       builtin: true,
     },
     {
       id: "cloudharbor",
+      rarity: "R",
       track: "offer",
       name: "云栖数科",
       en: "CloudHarbor Tech",
@@ -302,6 +379,7 @@
     },
     {
       id: "polaris",
+      rarity: "SSR",
       track: "offer",
       name: "北极星量化",
       en: "Polaris Quantitative Capital",
@@ -329,6 +407,7 @@
     },
     {
       id: "aurora",
+      rarity: "SR",
       track: "offer",
       name: "Aurora Systems",
       en: "Aurora Systems Inc.",
@@ -356,6 +435,7 @@
     },
     {
       id: "zhonglan",
+      rarity: "SR",
       track: "offer",
       name: "中澜金控集团",
       en: "Zhonglan Financial Holdings",
@@ -383,6 +463,7 @@
     },
     {
       id: "veladrive",
+      rarity: "R",
       track: "offer",
       name: "蔚境智行",
       en: "VelaDrive Mobility",
@@ -410,6 +491,7 @@
     },
     {
       id: "deepark",
+      rarity: "SR",
       track: "offer",
       name: "深海方舟实验室",
       en: "DeepArk AI Lab",
@@ -437,6 +519,7 @@
     },
     {
       id: "meridian",
+      rarity: "SR",
       track: "offer",
       name: "麦思纬咨询",
       en: "Meridian Advisory Partners",
@@ -466,6 +549,7 @@
     /* Track 2: Postgraduate Admission (考研拟录取) */
     {
       id: "yanyuan",
+      rarity: "SSR",
       track: "postgrad",
       name: "燕园大学",
       en: "YanYuan University (PKU Style)",
@@ -493,6 +577,7 @@
     },
     {
       id: "shuimu",
+      rarity: "SSR",
       track: "postgrad",
       name: "水木大学",
       en: "ShuiMu University (Tsinghua Style)",
@@ -520,6 +605,7 @@
     },
     {
       id: "ecri",
+      rarity: "R",
       track: "postgrad",
       name: "华东人文与理工高等研究院",
       en: "East China Institute of Advanced Studies",
@@ -549,6 +635,7 @@
     /* Track 3: Overseas Study Admit (留学 Admit) */
     {
       id: "nbit",
+      rarity: "SR",
       track: "study",
       name: "Northbridge Institute of Technology",
       en: "Northbridge Institute of Technology",
@@ -578,6 +665,7 @@
     /* Track 4: Civil Service Admission (考公拟录用) */
     {
       id: "prov_civil",
+      rarity: "R",
       track: "civil",
       name: "省直机关公务员考录工作办公室",
       en: "Provincial Civil Service Examination Office",
@@ -802,7 +890,49 @@
   }
 
   /* Create a complete, authentic Offer / Admission Email object */
+  /* Resolve 3 distinct R / SR / SSR role cards for any built-in or custom brand */
+  function getRoleVariants(brand) {
+    if (brand.roleVariants && brand.roleVariants.R && brand.roleVariants.SR && brand.roleVariants.SSR) {
+      return brand.roleVariants;
+    }
+    if (brand.track === "postgrad") {
+      return {
+        R:   { role: `${brand.role}（常规批）`, rank: "全日制 · 普通学业奖学金", dept: brand.dept },
+        SR:  { role: `${brand.role}（一等奖）`, rank: "全日制 · 复试前列", dept: brand.dept },
+        SSR: { role: `${brand.role}（卓越直博/特等奖）`, rank: "顶尖学者专项", dept: brand.dept },
+      };
+    }
+    if (brand.track === "study") {
+      return {
+        R:   { role: brand.role, rank: "Admitted (Regular)", dept: brand.dept },
+        SR:  { role: `${brand.role} (Merit)`, rank: "Admitted with Scholarship", dept: brand.dept },
+        SSR: { role: `${brand.role} (Fellowship)`, rank: "Dean's Full Fellowship", dept: brand.dept },
+      };
+    }
+    if (brand.track === "civil") {
+      return {
+        R:   { role: brand.role, rank: "行政编制 · 综合前 3", dept: brand.dept },
+        SR:  { role: `${brand.role}（岗位第 1）`, rank: "行政编制 · 高分上岸", dept: brand.dept },
+        SSR: { role: `${brand.role}（断层第 1）`, rank: "选调 / 重点专项编制", dept: brand.dept },
+      };
+    }
+    if (brand.lang === "en") {
+      return {
+        R:   { role: `Junior ${brand.role}`, rank: "Regular / Full-Time", dept: brand.dept },
+        SR:  { role: brand.role, rank: brand.rank || "Core Track", dept: brand.dept },
+        SSR: { role: `Staff / Principal ${brand.role}`, rank: "Top-Band SSP Track", dept: brand.dept },
+      };
+    }
+    return {
+      R:   { role: `${brand.role}（白菜）`, rank: "正式员工", dept: brand.dept },
+      SR:  { role: `${brand.role}（SP）`, rank: brand.rank || "核心序列", dept: brand.dept },
+      SSR: { role: `SSP · 首席 / 专项${brand.role}`, rank: "顶尖人才专项", dept: brand.dept },
+    };
+  }
+
   function createHeroEmail(brand, cfg) {
+    const companyRarity = brand.rarity || "SR";
+    const roleRarity = cfg.roleRarity || "SR";
     const now = new Date();
     const deadlineDate = new Date(now.getTime() + 4 * 86400000);
     const deadlineStr = brand.lang === "en"
@@ -934,6 +1064,8 @@
       folder: "inbox",
       track: brand.track,
       brandId: brand.id,
+      companyRarity,
+      roleRarity,
       brandSnapshot: JSON.parse(JSON.stringify(brand)),
       cfgSnapshot: JSON.parse(JSON.stringify(cfg)),
       docRef,
@@ -1111,6 +1243,43 @@
           </div>
           <div class="letter-content">${innerHtml}</div>
           <div class="letter-footer-legal">${brand.address} · ${brand.legal}<br/>注：本界面为模拟体验演示，不构成具有法律效力的真实通知。</div>
+        </div>
+      `;
+    }
+    if (brand.style === "editorial-warm") {
+      return `
+        <div class="email-letter-card letter-editorial-warm">
+          <div class="letter-accent-bar" style="background: ${brand.color}; height: 5px;"></div>
+          <div class="letter-header-strip">
+            <div class="letter-brand-lockup">
+              <div class="letter-brand-icon" style="background:${brand.color};border-radius:50%;">${brand.short}</div>
+              <div>
+                <div class="letter-brand-name" style="font-family:var(--font-serif);font-size:18px;">${brand.name}</div>
+                <div class="letter-brand-sub">${brand.en || brand.domain}</div>
+              </div>
+            </div>
+            <div class="letter-doc-ref">REF: ${docRef}</div>
+          </div>
+          <div class="letter-content">${innerHtml}</div>
+          <div class="letter-footer-legal">${brand.address}<br/>${brand.legal} · 模拟体验演示</div>
+        </div>
+      `;
+    }
+    if (brand.style === "mono-obsidian") {
+      return `
+        <div class="email-letter-card letter-mono-obsidian">
+          <div class="letter-obsidian-head">
+            <div class="letter-brand-lockup">
+              <div class="letter-brand-icon" style="background:#ffffff;color:#0d0d0d;">${brand.short}</div>
+              <div>
+                <div class="letter-brand-name" style="color:#ffffff;">${brand.name}</div>
+                <div class="letter-brand-sub" style="color:#a1a1aa;">${brand.en || brand.domain}</div>
+              </div>
+            </div>
+            <div class="letter-doc-ref" style="color:#a1a1aa;">REF: ${docRef}</div>
+          </div>
+          <div class="letter-content">${innerHtml}</div>
+          <div class="letter-footer-legal">${brand.address}<br/>${brand.legal} · 模拟体验演示</div>
         </div>
       `;
     }
@@ -1376,8 +1545,10 @@
 
   window.OfferTemplates = {
     TRACK_META,
+    RARITY_META,
     BUILTIN_BRANDS,
     getBrandById,
+    getRoleVariants,
     createHeroEmail,
     buildPdfPagesHtml,
     buildArgueReply,

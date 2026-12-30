@@ -74,6 +74,24 @@
     ctx.textAlign = "center";
     ctx.fillText(b.short.slice(0, 2), 123, 201);
 
+    // Optional Rarity Badge (Company x Role R/SR/SSR)
+    if (email.companyRarity || email.roleRarity) {
+      const cR = email.companyRarity || "SR";
+      const rR = email.roleRarity || "SR";
+      const badgeTxt = `机构 ${cR} · 岗位 ${rR}`;
+      ctx.font = "700 16px ui-monospace, Menlo, sans-serif";
+      const bw = 186;
+      roundRect(ctx, W - 92 - bw, 164, bw, 36, 18);
+      ctx.fillStyle = (cR === "SSR" || rR === "SSR") ? "#fef3c7" : "#eef2ff";
+      ctx.fill();
+      ctx.strokeStyle = (cR === "SSR" || rR === "SSR") ? "#f59e0b" : "#818cf8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = (cR === "SSR" || rR === "SSR") ? "#b45309" : "#4338ca";
+      ctx.textAlign = "center";
+      ctx.fillText(badgeTxt, W - 92 - bw / 2, 188);
+    }
+
     // Brand name
     ctx.textAlign = "left";
     ctx.fillStyle = "#0f172a";
