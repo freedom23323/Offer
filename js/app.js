@@ -5,7 +5,7 @@
   const A = window.OfferAudio;
   const E = window.OfferExport;
 
-  const STORAGE_KEY = "offer_sim_state_v4";
+  const STORAGE_KEY = "offer_sim_state_v5";
   const PROFILE_KEY = "offer_sim_profile_v2";
 
   const ICONS = {
@@ -75,6 +75,7 @@
     autoDropBrandIds: ["mahafish"], // empty = all brands matching selected tracks
     autoDropOnlyCustom: false,
     autoDropIncludeReject: false,
+    fullPoolUnlocked: false,
     autoDropTimer: null,
     lastAutoBrandId: null,
     // Timers
@@ -130,6 +131,7 @@
         autoDropBrandIds: state.autoDropBrandIds,
         autoDropOnlyCustom: state.autoDropOnlyCustom,
         autoDropIncludeReject: state.autoDropIncludeReject,
+        fullPoolUnlocked: state.fullPoolUnlocked,
         user: state.user,
         customBrands: state.customBrands,
         emails: state.emails.slice(0, 50),
@@ -154,6 +156,7 @@
         if (Array.isArray(parsed.autoDropBrandIds)) state.autoDropBrandIds = parsed.autoDropBrandIds;
         state.autoDropOnlyCustom = !!parsed.autoDropOnlyCustom;
         state.autoDropIncludeReject = !!parsed.autoDropIncludeReject;
+        state.fullPoolUnlocked = !!parsed.fullPoolUnlocked;
         if (parsed.user && parsed.user.name) state.user = parsed.user;
         if (Array.isArray(parsed.customBrands)) state.customBrands = parsed.customBrands;
         state.emails = parsed.emails;
@@ -796,7 +799,19 @@
       if (state.composerMode === "accept") {
         target.decisionStatus = "accepted";
         fireSubtleConfetti();
-        showToast("邮件已发送 · 已确认接受！");
+        if (!state.fullPoolUnlocked) {
+          state.fullPoolUnlocked = true;
+          state.autoDropEnabled = true;
+          state.autoDropTracks = ["offer", "postgrad", "study", "civil"];
+          state.autoDropBrandIds = [];
+          state.autoDropOnlyCustom = false;
+          state.lastAutoBrandId = target.brandId || null;
+          syncAutoDropUI();
+          scheduleNextAutoDrop(4000);
+          showToast(`已确认接受！已开启全量 Offer 推送模式（全部 ${getAllBrands().length} 套厂牌与名校即将抵达）`, 4200);
+        } else {
+          showToast("邮件已发送 · 已确认接受！");
+        }
       } else if (state.composerMode === "decline") {
         target.decisionStatus = "declined";
         showToast("婉拒邮件已发出");
@@ -1377,6 +1392,7 @@
     state.autoDropTracks = ["offer"];
     state.autoDropBrandIds = ["mahafish"];
     state.autoDropOnlyCustom = false;
+    state.fullPoolUnlocked = false;
     syncAutoDropUI();
     if (restoreDefaultUser) {
       state.user = { name: "猫猫", email: "maomao@foxmail.com" };
